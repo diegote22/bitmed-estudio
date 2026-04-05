@@ -107,6 +107,6 @@
 
   <!-- ── Bottom-right CTA hint ──────────────────────────────────── -->
   <text x="1128" y="568" text-anchor="end" fill="#334155" font-size="15" font-weight="500"
-        font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">bitmed-estudio.netlify.app</text>
+        font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">bitmedestudio.com</text>
 
 </svg>

@@ -1,0 +1,50 @@
+# robots.txt — Bit.Med Estudio
+# https://bitmedestudio.com
+
+# ── Todos los crawlers ───────────────────────────────────────────────────
+User-agent: *
+Allow: /
+
+# Herramientas internas (no son contenido público)
+Disallow: /generate-favicons.html
+
+# Archivos de configuración/infraestructura
+Disallow: /_redirects
+
+# ── Googlebot ────────────────────────────────────────────────────────────
+User-agent: Googlebot
+Allow: /
+Disallow: /generate-favicons.html
+Crawl-delay: 1
+
+# ── Bingbot ──────────────────────────────────────────────────────────────
+User-agent: Bingbot
+Allow: /
+Disallow: /generate-favicons.html
+Crawl-delay: 2
+
+# ── Bots de AI scraping ──────────────────────────────────────────────────
+# Bloqueamos los bots que entrenan modelos sin aportar tráfico
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Omgilibot
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+# ── Sitemap ──────────────────────────────────────────────────────────────
+Sitemap: https://bitmedestudio.com/sitemap.xml

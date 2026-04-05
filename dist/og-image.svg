@@ -1,0 +1,112 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Aurora violet -->
+    <radialGradient id="av" cx="15%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Aurora cyan -->
+    <radialGradient id="ac" cx="88%" cy="85%" r="55%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Aurora amber -->
+    <radialGradient id="aa" cx="75%" cy="25%" r="35%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Logo gradient -->
+    <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <!-- Headline gradient -->
+    <linearGradient id="hg" x1="0%" y1="0%" x2="90%" y2="0%" gradientUnits="userSpaceOnUse" x1="80" y1="0" x2="900" y2="0">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="55%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <!-- Dot pattern -->
+    <pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.055"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#09090F"/>
+
+  <!-- Dot grid -->
+  <rect width="1200" height="630" fill="url(#dots)"/>
+
+  <!-- Aurora blobs -->
+  <ellipse cx="0" cy="0" rx="700" ry="550" fill="url(#av)"/>
+  <ellipse cx="1200" cy="630" rx="700" ry="550" fill="url(#ac)"/>
+  <ellipse cx="950" cy="80" rx="420" ry="320" fill="url(#aa)"/>
+
+  <!-- Outer border -->
+  <rect x="32" y="32" width="1136" height="566" rx="24" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+
+  <!-- ── Logo mark ───────────────────────────────────────────────── -->
+  <rect x="72" y="68" width="60" height="60" rx="15" fill="url(#lg)"/>
+  <!-- Shadow/glow suggestion -->
+  <rect x="72" y="68" width="60" height="60" rx="15" fill="none" stroke="#8B5CF6" stroke-opacity="0.3" stroke-width="1"/>
+  <!-- B letter -->
+  <text x="102" y="113" text-anchor="middle" fill="#ffffff"
+        font-size="28" font-weight="900"
+        font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">B</text>
+
+  <!-- Brand name -->
+  <text x="148" y="94" fill="#ffffff" font-size="22" font-weight="700"
+        font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">Bit</text>
+  <text x="178" y="94" fill="#8B5CF6" font-size="22" font-weight="700"
+        font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">.</text>
+  <text x="187" y="94" fill="#ffffff" font-size="22" font-weight="700"
+        font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">Med</text>
+  <text x="238" y="94" fill="#475569" font-size="22" font-weight="400"
+        font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif"> Estudio</text>
+
+  <!-- Location badge -->
+  <rect x="996" y="68" width="172" height="34" rx="17" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <circle cx="1016" cy="85" r="4" fill="#8B5CF6"/>
+  <text x="1028" y="90" fill="#64748b" font-size="13" font-weight="500"
+        font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">Mendoza · Argentina</text>
+
+  <!-- ── Main headline ─────────────────────────────────────────── -->
+  <!-- Line 1: static -->
+  <text x="72" y="310" fill="#ffffff" font-size="88" font-weight="900" letter-spacing="-3"
+        font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">Diseñamos webs</text>
+
+  <!-- Line 2: gradient -->
+  <text x="72" y="415" fill="url(#hg)" font-size="88" font-weight="900" letter-spacing="-3"
+        font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">que venden.</text>
+
+  <!-- ── Tagline ────────────────────────────────────────────────── -->
+  <text x="72" y="496" fill="#475569" font-size="22" font-weight="400" letter-spacing="0"
+        font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">Diseño Web · E-commerce · Automatización · Mendoza, Argentina</text>
+
+  <!-- ── Service tags ───────────────────────────────────────────── -->
+  <!-- Tag 1: Landing Pages -->
+  <rect x="72" y="532" width="148" height="34" rx="10" fill="#8B5CF6" fill-opacity="0.12" stroke="#8B5CF6" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="146" y="554" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="600"
+        font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">Landing Pages</text>
+
+  <!-- Tag 2: E-commerce -->
+  <rect x="232" y="532" width="130" height="34" rx="10" fill="#06B6D4" fill-opacity="0.12" stroke="#06B6D4" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="297" y="554" text-anchor="middle" fill="#67e8f9" font-size="13" font-weight="600"
+        font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">E-commerce</text>
+
+  <!-- Tag 3: Automatizaciones -->
+  <rect x="374" y="532" width="168" height="34" rx="10" fill="#EC4899" fill-opacity="0.12" stroke="#EC4899" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="458" y="554" text-anchor="middle" fill="#f9a8d4" font-size="13" font-weight="600"
+        font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">Automatizaciones</text>
+
+  <!-- Tag 4: Micro SaaS -->
+  <rect x="554" y="532" width="116" height="34" rx="10" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="612" y="554" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="600"
+        font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">Micro SaaS</text>
+
+  <!-- ── Bottom-right CTA hint ──────────────────────────────────── -->
+  <text x="1128" y="568" text-anchor="end" fill="#334155" font-size="15" font-weight="500"
+        font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">bitmedestudio.com</text>
+
+</svg>

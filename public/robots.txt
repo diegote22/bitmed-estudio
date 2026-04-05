@@ -1,5 +1,5 @@
 # robots.txt — Bit.Med Estudio
-# https://bitmed-estudio.netlify.app
+# https://bitmedestudio.com
 
 # ── Todos los crawlers ───────────────────────────────────────────────────
 User-agent: *
@@ -47,4 +47,4 @@ User-agent: FacebookBot
 Disallow: /
 
 # ── Sitemap ──────────────────────────────────────────────────────────────
-Sitemap: https://bitmed-estudio.netlify.app/sitemap.xml
+Sitemap: https://bitmedestudio.com/sitemap.xml
