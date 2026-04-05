@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generar Favicons — Bit.Med Estudio</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #09090F;
+      color: #f8fafc;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 40px 20px;
+    }
+    h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; }
+    p  { color: #64748b; font-size: .9rem; text-align: center; max-width: 440px; line-height: 1.7; }
+    .previews {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    .preview {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .preview canvas {
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .preview span {
+      font-size: 11px;
+      color: #475569;
+      font-family: monospace;
+    }
+    .btn {
+      padding: 14px 32px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #7C3AED, #6D28D9);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(124,58,237,0.35);
+      transition: box-shadow .2s, transform .15s;
+      min-height: 52px;
+    }
+    .btn:hover { box-shadow: 0 12px 32px rgba(124,58,237,0.5); }
+    .btn:active { transform: scale(.97); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .status {
+      font-size: .85rem;
+      color: #10B981;
+      min-height: 1.2em;
+      text-align: center;
+    }
+    .steps {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 20px 24px;
+      max-width: 480px;
+      width: 100%;
+    }
+    .steps h2 { font-size: .85rem; font-weight: 700; color: #8B5CF6; margin-bottom: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .steps ol  { list-style: decimal; padding-left: 1.25rem; color: #64748b; font-size: .875rem; line-height: 2; }
+    .steps li strong { color: #94a3b8; }
+    code { background: rgba(139,92,246,0.12); color: #a78bfa; padding: 1px 6px; border-radius: 4px; font-size: .8rem; }
+  </style>
+</head>
+<body>
+
+  <h1>🎨 Generador de Favicons</h1>
+  <p>
+    Hace clic en <strong>Generar y descargar</strong> — se crean 5 archivos PNG a partir de tu
+    <code>favicon.svg</code>. Después los movés a la carpeta <code>public/</code>.
+  </p>
+
+  <!-- Live previews -->
+  <div class="previews" id="previews"></div>
+
+  <button class="btn" id="btn" onclick="generateAll()">⬇ Generar y descargar</button>
+  <p class="status" id="status"></p>
+
+  <!-- Post-download instructions -->
+  <div class="steps">
+    <h2>Pasos después de descargar</h2>
+    <ol>
+      <li>Mové los 5 PNG descargados a <code>BitMed_estudio/public/</code></li>
+      <li>Los meta tags en <code>index.html</code> ya están actualizados ✓</li>
+      <li>El <code>site.webmanifest</code> ya está en <code>public/</code> ✓</li>
+      <li>Hacé <strong>build</strong> y deployá — listo</li>
+    </ol>
+  </div>
+
+  <script>
+    // ── Config ──────────────────────────────────────────────────────────────
+    const SIZES = [
+      { name: 'apple-touch-icon.png',       size: 180, bg: '#09090F', radius: 0.22, pad: 0.12, label: 'iOS 180×180' },
+      { name: 'android-chrome-192x192.png', size: 192, bg: '#09090F', radius: 0.22, pad: 0.12, label: 'Android 192×192' },
+      { name: 'android-chrome-512x512.png', size: 512, bg: '#09090F', radius: 0.22, pad: 0.10, label: 'PWA 512×512' },
+      { name: 'favicon-32x32.png',          size: 32,  bg: null,      radius: 0,    pad: 0,    label: 'Browser 32×32' },
+      { name: 'favicon-16x16.png',          size: 16,  bg: null,      radius: 0,    pad: 0,    label: 'Browser 16×16' },
+    ];
+
+    // ── Build preview canvases immediately on load ────────────────────────
+    window.onload = () => {
+      const container = document.getElementById('previews');
+      SIZES.forEach(({ name, size, label }) => {
+        const wrap   = document.createElement('div');
+        wrap.className = 'preview';
+        const canvas = document.createElement('canvas');
+        const display = Math.max(size, 32); // show at least 32px for tiny ones
+        canvas.width  = size;
+        canvas.height = size;
+        canvas.style.width  = display + 'px';
+        canvas.style.height = display + 'px';
+        canvas.id = 'canvas-' + name;
+        const span = document.createElement('span');
+        span.textContent = label;
+        wrap.appendChild(canvas);
+        wrap.appendChild(span);
+        container.appendChild(wrap);
+      });
+      renderPreviews();
+    };
+
+    async function loadSVG() {
+      // Try loading from /favicon.svg (works when served via dev server)
+      // Fallback: inline the SVG as blob
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => {
+          // Fallback: create a simple placeholder icon matching the brand
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8B5CF6"/>
+                <stop offset="100%" stop-color="#06B6D4"/>
+              </linearGradient>
+            </defs>
+            <rect width="100" height="100" rx="22" fill="url(#g)"/>
+            <text x="50" y="72" text-anchor="middle" fill="white"
+                  font-size="58" font-weight="900"
+                  font-family="system-ui, Arial, sans-serif">B</text>
+          </svg>`;
+          const blob = new Blob([svg], { type: 'image/svg+xml' });
+          const url  = URL.createObjectURL(blob);
+          const img2 = new Image();
+          img2.onload = () => resolve(img2);
+          img2.onerror = reject;
+          img2.src = url;
+        };
+        img.src = '/favicon.svg';
+      });
+    }
+
+    async function renderPreviews() {
+      let img;
+      try { img = await loadSVG(); } catch { return; }
+
+      SIZES.forEach(({ name, size, bg, radius, pad }) => {
+        const canvas = document.getElementById('canvas-' + name);
+        if (!canvas) return;
+        draw(canvas, img, size, bg, radius, pad);
+      });
+    }
+
+    function draw(canvas, img, size, bg, radius, pad) {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, size, size);
+
+      if (bg) {
+        if (radius > 0) {
+          const r = size * radius;
+          ctx.beginPath();
+          ctx.roundRect(0, 0, size, size, r);
+          ctx.fillStyle = bg;
+          ctx.fill();
+          ctx.clip();
+        } else {
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, size, size);
+        }
+      }
+
+      const p = size * pad;
+      // The SVG viewBox is 48×46, slightly taller than wide — center it
+      const svgW = 48, svgH = 46;
+      const drawW = size - p * 2;
+      const drawH = drawW * (svgH / svgW);
+      const offsetX = p;
+      const offsetY = (size - drawH) / 2;
+      ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+    }
+
+    async function generateAll() {
+      const btn    = document.getElementById('btn');
+      const status = document.getElementById('status');
+      btn.disabled = true;
+      status.style.color = '#F59E0B';
+      status.textContent = 'Cargando favicon.svg…';
+
+      let img;
+      try {
+        img = await loadSVG();
+      } catch (e) {
+        status.style.color = '#EF4444';
+        status.textContent = 'Error al cargar el SVG. Asegurate de abrir este archivo desde el servidor de desarrollo (npm run dev).';
+        btn.disabled = false;
+        return;
+      }
+
+      status.style.color = '#F59E0B';
+      status.textContent = 'Generando archivos…';
+
+      for (const { name, size, bg, radius, pad, label } of SIZES) {
+        const canvas = document.createElement('canvas');
+        canvas.width  = size;
+        canvas.height = size;
+        draw(canvas, img, size, bg, radius, pad);
+
+        // Update preview too
+        const preview = document.getElementById('canvas-' + name);
+        if (preview) {
+          const pCtx = preview.getContext('2d');
+          pCtx.clearRect(0, 0, size, size);
+          pCtx.drawImage(canvas, 0, 0);
+        }
+
+        // Download
+        const link = document.createElement('a');
+        link.download = name;
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        status.textContent = `✓ ${label} descargado…`;
+        await sleep(300);
+      }
+
+      status.style.color = '#10B981';
+      status.textContent = '✅ ¡Los 5 archivos fueron descargados! Movalos a public/ y está listo.';
+      btn.disabled = false;
+      btn.textContent = '⬇ Generar de nuevo';
+    }
+
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+  </script>
+</body>
+</html>

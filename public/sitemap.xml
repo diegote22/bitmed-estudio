@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Sitemap — Bit.Med Estudio
+  Dominio: https://bitmed-estudio.netlify.app
+  Generado: 2026-04-04
+
+  NOTA: Los artículos del blog usan hash routing (#/blog/slug).
+  Google no indexa fragmentos hash como URLs independientes.
+  Para indexar el blog por separado, migrá a rutas reales con React Router
+  y agregá una entrada <url> por artículo en este sitemap.
+-->
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+
+  <!-- ── Página principal ─────────────────────────────────────────────── -->
+  <url>
+    <loc>https://bitmed-estudio.netlify.app/</loc>
+    <lastmod>2026-04-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link
+      rel="alternate"
+      hreflang="es-ar"
+      href="https://bitmed-estudio.netlify.app/"
+    />
+    <image:image>
+      <image:loc>https://bitmed-estudio.netlify.app/og-image.svg</image:loc>
+      <image:title>Bit.Med Estudio — Diseño Web, E-commerce y Automatización · Mendoza</image:title>
+    </image:image>
+  </url>
+
+  <!--
+    Páginas legales — tienen meta robots "noindex, follow"
+    por eso NO se incluyen aquí (un sitemap solo debe listar
+    URLs que querés que Google indexe).
+
+    <url><loc>.../aviso-legal</loc></url>    → noindex, excluida
+    <url><loc>.../privacidad</loc></url>     → noindex, excluida
+    <url><loc>.../cookies</loc></url>        → noindex, excluida
+
+    Blog posts — hash routing, no indexables como URLs separadas:
+    /#/blog/diseno-web-mendoza-guia-completa
+    /#/blog/que-es-n8n-automatizacion-negocios-argentina
+    /#/blog/landing-page-vs-sitio-web-cual-necesito
+  -->
+
+</urlset>
