@@ -17,6 +17,7 @@ const PROJECTS_WEB = [
   { id: 8,  title: 'Gamer Mendoza',            tags: ['React', 'Gaming'],    url: 'https://gamermendoza.netlify.app/',            img: '/images/gamer_mendoza.png' },
   { id: 9,  title: 'Convocatoria BitMed',      tags: ['React', 'Landing'],   url: 'https://convocatoriabitmed.netlify.app/',      img: '/images/web_promocional.png' },
   { id: 10, title: 'Cumple Dalia & Basti',     tags: ['React', 'Evento'],    url: 'https://cumple-dalia-basti.web.app/',          img: '/images/cumple_dalia_basti.png' },
+  { id: 14, title: 'Ambo Pre',                 tags: ['Plataforma', 'Educación'], url: 'https://www.ambopre.com/',                img: '/images/ambopre.png' },
 ];
 
 const PROJECTS_DESIGN = [
