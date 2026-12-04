@@ -35,7 +35,7 @@ export default function Pricing({ onContactClick }) {
           ))}
         </div>
 
-        <article className="bm-price mt-4 md:flex-row md:items-center md:justify-between">
+        <article className="bm-price bm-glow mt-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h3 className="bm-h3">Custom</h3>
             <p className="bm-small mt-1 max-w-[460px]">

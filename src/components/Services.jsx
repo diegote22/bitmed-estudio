@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { SectionHeader, Em } from './ui';
 
 const SERVICES = [
@@ -22,18 +21,11 @@ export default function Services() {
 
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-12" role="list">
           {SERVICES.map((s, i) => (
-            <motion.li
-              key={s.title}
-              className="bm-card"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.4, delay: (i % 3) * 0.06 }}
-            >
+            <li key={s.title} className="bm-card bm-glow bm-glow--soft">
               <div className="bm-small" style={{ fontWeight: 500 }}>{String(i + 1).padStart(2, '0')} / 06</div>
-              <h3 className="bm-h3 mt-10 mb-2">{s.title}</h3>
+              <h3 className="bm-h3 mt-4 md:mt-10 mb-2">{s.title}</h3>
               <p className="bm-body">{s.desc}</p>
-            </motion.li>
+            </li>
           ))}
         </ul>
       </div>

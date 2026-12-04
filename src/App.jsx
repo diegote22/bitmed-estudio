@@ -69,6 +69,14 @@ export default function App() {
     window.scrollTo({ top: 0 });
   };
 
+  // links externos tipo /#precios (desde páginas legales o la 404): bajar a la sección al cargar
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id || id.startsWith('/')) return;
+    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView(), 150);
+    return () => clearTimeout(t);
+  }, []);
+
   useEffect(() => {
     const MILESTONES = [25, 50, 75, 90];
     const onScroll = () => {

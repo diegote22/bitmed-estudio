@@ -24,7 +24,7 @@ export const POSTS = [
     date: '2025-03-15',
     readTime: 6,
     category: 'Diseño Web',
-    accent: '#8B5CF6',
+    accent: '#0f2a21',
     excerpt:
       'Contratar un estudio de diseño web en Mendoza puede ser una de las mejores inversiones para tu negocio… o un dolor de cabeza si elegís mal. Esta guía te dice exactamente qué preguntar antes de firmar.',
     keywords: ['diseño web Mendoza', 'agencia web Mendoza', 'contratar diseñador web Argentina'],
@@ -108,7 +108,7 @@ export const POSTS = [
     date: '2025-03-28',
     readTime: 7,
     category: 'Automatización',
-    accent: '#EC4899',
+    accent: '#c6f24e',
     excerpt:
       '¿Seguís copiando datos de un formulario a una planilla de cálculo a mano? n8n puede hacer eso —y mucho más— de forma automática. Te explicamos cómo sin tecnicismos.',
     keywords: ['n8n automatización', 'automatización negocios Argentina', 'automatizar procesos sin programar'],
@@ -201,7 +201,7 @@ export const POSTS = [
     date: '2025-04-01',
     readTime: 5,
     category: 'Estrategia Digital',
-    accent: '#06B6D4',
+    accent: '#25513f',
     excerpt:
       'Muchos negocios invierten en un sitio web grande cuando lo que realmente necesitaban era una landing page enfocada. O al revés. La diferencia importa, y el error sale caro.',
     keywords: ['landing page Argentina', 'landing page vs sitio web', 'cuándo hacer landing page'],

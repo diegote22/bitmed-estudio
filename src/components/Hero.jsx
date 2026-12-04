@@ -8,7 +8,29 @@ const CLIENTS = [
   { k: 'B', bg: 'var(--on-forest)',       title: 'Basti Panel' },
 ];
 
-const STACK = ['React', 'Next.js', 'Tailwind', 'n8n', 'Supabase', 'Node', 'Laravel', 'Mercado Pago', 'OpenAI', 'Shopify'];
+const STACK_ROWS = [
+  ['React', 'Next.js', 'Tailwind', 'n8n', 'Supabase', 'TypeScript', 'Framer Motion', 'Firebase'],
+  ['Node', 'Laravel', 'Mercado Pago', 'OpenAI', 'Shopify', 'Stripe', 'WhatsApp API', 'Vite'],
+];
+
+function Marquee() {
+  return (
+    <div className="bm-marquee mt-12 md:mt-16" role="region" aria-label="Tecnologías con las que trabajamos">
+      {STACK_ROWS.map((row, r) => (
+        <div key={r} className={`bm-marquee__row${r % 2 ? ' bm-marquee__row--reverse' : ''}`}>
+          <div className="bm-marquee__track">
+            {/* dos copias para el loop infinito; la segunda se oculta a lectores de pantalla */}
+            {[0, 1].map(copy => (
+              <ul key={copy} className="bm-marquee__group" aria-hidden={copy === 1 || undefined}>
+                {row.map(t => <li key={t} className="bm-tile">{t}</li>)}
+              </ul>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function Hero({ onContactClick }) {
   const goTo = useSectionNav();
@@ -66,9 +88,7 @@ export default function Hero({ onContactClick }) {
           <Button variant="ghost" onForest href="#proyectos" onClick={e => { e.preventDefault(); goTo('proyectos'); }}>Ver proyectos</Button>
         </div>
 
-        <ul className="bm-tiles mt-12 md:mt-16" aria-label="Tecnologías con las que trabajamos">
-          {STACK.map(t => <li key={t} className="bm-tile">{t}</li>)}
-        </ul>
+        <Marquee />
       </div>
     </section>
   );

@@ -67,7 +67,7 @@ export function SectionHeader({ eyebrow, title, aside, center = false, className
 
 export function StatCard({ value, label, checks = [] }) {
   return (
-    <div className="bm-stat">
+    <div className="bm-stat bm-glow">
       <div className="bm-stat__num">{value}</div>
       <div className="bm-stat__label">{label}</div>
       {checks.map(c => <div key={c} className="bm-check">{c}</div>)}
@@ -100,7 +100,7 @@ export function ProjectCard({ title, desc, img, tags = [], onClick }) {
 
 export function PricingCard({ amount, currency = 'ARS', from = false, plan, desc, cta, onCta, items = [], featured = false }) {
   return (
-    <article className={`bm-price${featured ? ' bm-price--featured' : ''}`}>
+    <article className={`bm-price bm-glow${featured ? ' bm-price--featured' : ''}`}>
       <div className="bm-price__top">
         <div className="bm-price__amount">
           {from && <span className="bm-price__from">desde</span>}
@@ -122,7 +122,7 @@ export function PricingCard({ amount, currency = 'ARS', from = false, plan, desc
 
 export function Testimonial({ name, role, quote, photo, initial }) {
   return (
-    <figure className="bm-quote" style={{ margin: 0 }}>
+    <figure className="bm-quote bm-glow" style={{ margin: 0 }}>
       <div className="bm-quote__body">
         <div className="flex justify-between">
           <div className="bm-quote__mark" aria-hidden="true">“</div>

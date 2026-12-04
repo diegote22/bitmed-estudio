@@ -20,7 +20,7 @@ export default function Process() {
         />
         <ol className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-12">
           {PROCESS.map((p, i) => (
-            <li key={p.t} className="bm-card">
+            <li key={p.t} className="bm-card bm-glow bm-glow--soft">
               <div className="flex items-baseline gap-3">
                 <span className="bm-serif text-[40px] leading-none" style={{ color: 'var(--forest-700)' }}>
                   {String(i + 1).padStart(2, '0')}

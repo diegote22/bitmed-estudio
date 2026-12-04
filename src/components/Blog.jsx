@@ -30,10 +30,10 @@ export default function Blog({ onPostClick }) {
                 <a
                   href={`#/blog/${p.slug}`}
                   onClick={e => { e.preventDefault(); onPostClick?.(p.slug); }}
-                  className="group block"
+                  className="group bm-project"
                 >
                   <div
-                    className="aspect-[16/10] rounded-[10px] flex items-end p-5 overflow-hidden"
+                    className="bm-project__media flex items-end p-5"
                     style={{ background: tone.bg, color: tone.fg }}
                     aria-hidden="true"
                   >

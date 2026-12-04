@@ -118,7 +118,7 @@ export default function NosotrosPage({ onBack }) {
             {TEAM.map((m, idx) => (
               <motion.article
                 key={m.name}
-                className="rounded-2xl p-6 card-ridge-dark relative overflow-hidden"
+                className="rounded-2xl p-6 card-ridge-dark bm-glow bm-glow--dark relative overflow-hidden"
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

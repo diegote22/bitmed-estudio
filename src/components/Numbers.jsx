@@ -16,16 +16,12 @@ export default function Numbers() {
         </h2>
 
         <div className="mt-12 md:relative">
-          <div className="bm-photo h-[240px] md:h-[480px]">
-            {/* TODO: foto real del equipo trabajando con un cliente → public/images/numeros.jpg */}
-            <img
-              src="/images/numeros.jpg"
-              alt="El equipo de Bit.Med trabajando con un cliente"
-              loading="lazy"
-              onError={e => { e.currentTarget.style.display = 'none'; }}
-            />
+          <div className="bm-photo bm-photo--deco h-[200px] md:h-[480px]">
+            <span className="bm-photo__word" aria-hidden="true">Bit.Med</span>
+            {/* TODO: cuando haya foto real (equipo con un cliente), agregar:
+                <img src="/images/numeros.jpg" alt="El equipo de Bit.Med trabajando con un cliente" loading="lazy" /> */}
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 md:mt-0 md:absolute md:left-8 md:right-8 md:bottom-8">
+          <div className="bm-stats relative -mt-24 md:mt-0 md:absolute md:left-8 md:right-8 md:bottom-8" aria-label="Indicadores">
             {STATS.map(s => <StatCard key={s.value} {...s} />)}
           </div>
         </div>

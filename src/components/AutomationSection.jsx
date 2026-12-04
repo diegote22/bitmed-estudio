@@ -30,7 +30,7 @@ export default function AutomationSection({ onContactClick }) {
             {AUTO_FEAT.map(f => (
               <li
                 key={f.t}
-                className="rounded-[10px] p-5"
+                className="rounded-[10px] p-5 bm-glow bm-glow--dark"
                 style={{ background: 'var(--forest-800)', border: '1px solid var(--forest-700)' }}
               >
                 <span
