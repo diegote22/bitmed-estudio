@@ -23,7 +23,7 @@ export default function Staff({ onNosotrosClick }) {
         <div className="bm-photo h-[320px] md:h-[420px]" style={{ background: 'var(--paper-alt)', border: '1px solid var(--line)' }}>
           {/* TODO: reemplazar por foto final del equipo → public/images/equipo.jpg */}
           <img
-            src="/images/staff_1.png"
+            src="/images/staff_1.webp"
             alt="Diego y Fer, el equipo de Bit.Med Estudio, trabajando en sus notebooks"
             loading="lazy"
             style={{ objectPosition: 'center 70%' }}

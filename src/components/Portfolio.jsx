@@ -4,29 +4,29 @@ import I from '../lib/icons';
 import { SectionHeader, Em, Button, ProjectCard, Chip } from './ui';
 
 const PROJECTS_WEB = [
-  { id: 1,  title: 'Gym Godoy Cruz · Reservas',    desc: 'Turnos online con panel para el staff.',   tags: ['React', 'Tailwind', 'Web app'], url: 'https://gymgodoycruzreservas.netlify.app/',      img: '/images/gym_godoy_cruz_reservas.png', featured: true },
-  { id: 11, title: 'Zero Cero Indumentaria',       desc: 'Tienda online con Mercado Pago y stock.',  tags: ['React', 'E-commerce'],          url: 'https://zero-cero-indumentarias.netlify.app/',  img: '/images/web_ecommerce_zero.png',      featured: true },
-  { id: 12, title: 'Basti Panel',                  desc: 'Dashboard de gestión a medida.',           tags: ['React', 'Dashboard'],           url: 'https://bastipanel.com/login',                  img: '/images/bastipanel.png',              featured: true },
-  { id: 13, title: 'Techos Poliuretano Expandido', desc: 'Landing para captar presupuestos.',        tags: ['React', 'Landing'],             url: 'https://techospoliuretanoexpandido.com',        img: '/images/techos_poliuretano_expandido.png', featured: true },
-  { id: 2,  title: 'Mendoza Al Mundo',         tags: ['React', 'Tailwind'],  url: 'https://mendozaalmundo.netlify.app/',          img: '/images/mendoza_al_mundo.png' },
-  { id: 3,  title: 'Mendoza City Tours',       tags: ['React', 'Framer'],    url: 'https://mendoza-city-tours.netlify.app/',      img: '/images/mendoza-city-tours.png' },
-  { id: 4,  title: 'Zippy Lokum',              tags: ['HTML', 'CSS'],        url: 'https://zippy-lokum-ae3d75.netlify.app/#',     img: '/images/zippy-lokum.png' },
-  { id: 5,  title: 'Web Responsive Saboniss',  tags: ['React', 'CSS'],       url: 'https://web-responsive-saboniss.netlify.app/', img: '/images/web-responsive-saboniss.png' },
-  { id: 6,  title: 'Los 18 de Ivan Heras',     tags: ['React', 'Evento'],    url: 'https://los-18-de-ivan-heras.netlify.app/',    img: '/images/los-18-de-ivan-heras.png' },
-  { id: 7,  title: 'Banco del Este',           tags: ['React', 'Finanzas'],  url: 'https://banco-del-este.netlify.app/',          img: '/images/banco-del-este.png' },
-  { id: 8,  title: 'Gamer Mendoza',            tags: ['React', 'Gaming'],    url: 'https://gamermendoza.netlify.app/',            img: '/images/gamer_mendoza.png' },
-  { id: 10, title: 'Cumple Dalia & Basti',     tags: ['React', 'Evento'],    url: 'https://cumple-dalia-basti.web.app/',          img: '/images/cumple_dalia_basti.png' },
-  { id: 14, title: 'Ambo Pre',                 tags: ['Plataforma', 'Educación'], url: 'https://www.ambopre.com/',                img: '/images/ambopre.png' },
+  { id: 1,  title: 'Gym Godoy Cruz · Reservas',    desc: 'Turnos online con panel para el staff.',   tags: ['React', 'Tailwind', 'Web app'], url: 'https://gymgodoycruzreservas.netlify.app/',      img: '/images/gym_godoy_cruz_reservas.webp', featured: true },
+  { id: 11, title: 'Zero Cero Indumentaria',       desc: 'Tienda online con Mercado Pago y stock.',  tags: ['React', 'E-commerce'],          url: 'https://zero-cero-indumentarias.netlify.app/',  img: '/images/web_ecommerce_zero.webp',      featured: true },
+  { id: 12, title: 'Basti Panel',                  desc: 'Dashboard de gestión a medida.',           tags: ['React', 'Dashboard'],           url: 'https://bastipanel.com/login',                  img: '/images/bastipanel.webp',              featured: true },
+  { id: 13, title: 'Techos Poliuretano Expandido', desc: 'Landing para captar presupuestos.',        tags: ['React', 'Landing'],             url: 'https://techospoliuretanoexpandido.com',        img: '/images/techos_poliuretano_expandido.webp', featured: true },
+  { id: 2,  title: 'Mendoza Al Mundo',         tags: ['React', 'Tailwind'],  url: 'https://mendozaalmundo.netlify.app/',          img: '/images/mendoza_al_mundo.webp' },
+  { id: 3,  title: 'Mendoza City Tours',       tags: ['React', 'Framer'],    url: 'https://mendoza-city-tours.netlify.app/',      img: '/images/mendoza-city-tours.webp' },
+  { id: 4,  title: 'Zippy Lokum',              tags: ['HTML', 'CSS'],        url: 'https://zippy-lokum-ae3d75.netlify.app/#',     img: '/images/zippy-lokum.webp' },
+  { id: 5,  title: 'Web Responsive Saboniss',  tags: ['React', 'CSS'],       url: 'https://web-responsive-saboniss.netlify.app/', img: '/images/web-responsive-saboniss.webp' },
+  { id: 6,  title: 'Los 18 de Ivan Heras',     tags: ['React', 'Evento'],    url: 'https://los-18-de-ivan-heras.netlify.app/',    img: '/images/los-18-de-ivan-heras.webp' },
+  { id: 7,  title: 'Banco del Este',           tags: ['React', 'Finanzas'],  url: 'https://banco-del-este.netlify.app/',          img: '/images/banco-del-este.webp' },
+  { id: 8,  title: 'Gamer Mendoza',            tags: ['React', 'Gaming'],    url: 'https://gamermendoza.netlify.app/',            img: '/images/gamer_mendoza.webp' },
+  { id: 10, title: 'Cumple Dalia & Basti',     tags: ['React', 'Evento'],    url: 'https://cumple-dalia-basti.web.app/',          img: '/images/cumple_dalia_basti.webp' },
+  { id: 14, title: 'Ambo Pre',                 tags: ['Plataforma', 'Educación'], url: 'https://www.ambopre.com/',                img: '/images/ambopre.webp' },
 ];
 
 const PROJECTS_DESIGN = [
-  { id: 'd1', title: 'Chepería y Pintura',         tags: ['Branding', 'Logo'], img: '/images/diseño_1_chpaeria_y_pintura.png' },
-  { id: 'd2', title: 'Pizza Uh',                   tags: ['Branding', 'Logo'], img: '/images/diseño_2_pizza_uh.png' },
-  { id: 'd3', title: 'Disur',                      tags: ['Identidad'],        img: '/images/diseño_3_disur.png' },
-  { id: 'd4', title: 'Merci',                      tags: ['Branding'],         img: '/images/diseño_4_merci.png' },
-  { id: 'd5', title: 'Inquietitos Kids',           tags: ['Branding', 'Logo'], img: '/images/diseño_5_inquietitos_kids.png' },
-  { id: 'd6', title: 'Panadería Dulzuras Emanuel', tags: ['Branding', 'Print'], img: '/images/diseño_6_panaderia_y_confiteria_dulzuras_emanuel.png' },
-  { id: 'd7', title: 'India Vegan Food Truck',     tags: ['Branding', 'Logo'], img: '/images/diseño_7_india_vegan_foot_truck.png' },
+  { id: 'd1', title: 'Chepería y Pintura',         tags: ['Branding', 'Logo'], img: '/images/diseño_1_chpaeria_y_pintura.webp' },
+  { id: 'd2', title: 'Pizza Uh',                   tags: ['Branding', 'Logo'], img: '/images/diseño_2_pizza_uh.webp' },
+  { id: 'd3', title: 'Disur',                      tags: ['Identidad'],        img: '/images/diseño_3_disur.webp' },
+  { id: 'd4', title: 'Merci',                      tags: ['Branding'],         img: '/images/diseño_4_merci.webp' },
+  { id: 'd5', title: 'Inquietitos Kids',           tags: ['Branding', 'Logo'], img: '/images/diseño_5_inquietitos_kids.webp' },
+  { id: 'd6', title: 'Panadería Dulzuras Emanuel', tags: ['Branding', 'Print'], img: '/images/diseño_6_panaderia_y_confiteria_dulzuras_emanuel.webp' },
+  { id: 'd7', title: 'India Vegan Food Truck',     tags: ['Branding', 'Logo'], img: '/images/diseño_7_india_vegan_foot_truck.webp' },
 ];
 
 const FEATURED = PROJECTS_WEB.filter(p => p.featured);

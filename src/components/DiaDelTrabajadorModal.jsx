@@ -54,7 +54,7 @@ export default function DiaDelTrabajadorModal() {
               {/* Image */}
               <div className="relative z-10 w-full aspect-4/3 overflow-hidden">
                 <img
-                  src="/images/dia_del_trabajador.png"
+                  src="/images/dia_del_trabajador.webp"
                   alt="Feliz Día del Trabajador"
                   className="w-full h-full object-cover"
                 />

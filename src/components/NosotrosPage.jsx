@@ -10,7 +10,7 @@ const TEAM = [
     bio: 'Del diseño al deploy. React, Node, MERN, PERN, T3 Stack, Laravel TALL Stack, n8n e IA para construir productos que escalan.',
     tags: ['MERN', 'PERN', 'T3', 'TALL', 'n8n', 'OpenAI'],
     accent: 'var(--lime-400)',
-    img: '/images/remera_bitmed_diego.png',
+    img: '/images/remera_bitmed_diego.webp',
   },
   {
     name: 'Fer Andrawos',
@@ -18,7 +18,7 @@ const TEAM = [
     bio: 'Diseñadora gráfica especializada en sistemas de marca. Identidades que comunican con propósito, generan confianza y quedan en la mente.',
     tags: ['Branding', 'Sistema', 'Editorial', 'Identidad Visual'],
     accent: 'var(--lime-500)',
-    img: '/images/remera_bitmed_fer.png',
+    img: '/images/remera_bitmed_fer.webp',
   },
 ];
 
