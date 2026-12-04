@@ -24,3 +24,6 @@ dist-ssr
 
 # Paquetes de deploy
 *.zip
+
+# Paquetes listos para subir al hosting
+subir-a-hostinger/
