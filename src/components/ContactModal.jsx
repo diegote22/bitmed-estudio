@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Send } from 'lucide-react';
+import I from '../lib/icons';
 import { trackModalOpen, trackModalSubmit } from '../lib/analytics';
 
 const SERVICES = [
@@ -9,18 +9,12 @@ const SERVICES = [
   'Soluciones web',
   'Micro SaaS',
   'Automatizaciones',
-  'Otro'
+  'Otro',
 ];
 
 export default function ContactModal({ isOpen, onClose, openedFrom = 'unknown' }) {
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    service: '',
-    details: ''
-  });
+  const [formData, setFormData] = useState({ name: '', phone: '', service: '', details: '' });
 
-  // Track modal open
   useEffect(() => {
     if (isOpen) trackModalOpen(openedFrom);
   }, [isOpen, openedFrom]);
@@ -28,139 +22,186 @@ export default function ContactModal({ isOpen, onClose, openedFrom = 'unknown' }
   const handleSubmit = (e) => {
     e.preventDefault();
     trackModalSubmit(formData.service);
-
-    // Format message for WhatsApp
-    const message = `¡Hola! Quiero empezar un proyecto.%0A
-*Nombre:* ${formData.name}%0A
-*Teléfono:* ${formData.phone}%0A
-*Servicio que busco:* ${formData.service || 'No especificado'}%0A
-*Detalles:* ${formData.details}`;
-
-    const whatsappUrl = `https://wa.me/5492615590979?text=${message}`;
-    window.open(whatsappUrl, '_blank');
+    const message = `¡Hola! Quiero empezar un proyecto.%0A*Nombre:* ${formData.name}%0A*Teléfono:* ${formData.phone}%0A*Servicio:* ${formData.service || 'No especificado'}%0A*Detalles:* ${formData.details}`;
+    window.open(`https://wa.me/5492615590979?text=${message}`, '_blank');
     onClose();
   };
 
   const handleChange = (e) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value
-    }));
+    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[999] flex items-center justify-center p-4 sm:p-6" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-[999] flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
           {/* Backdrop */}
           <motion.div
+            className="fixed inset-0"
+            style={{ background: 'rgba(38,36,26,0.75)', backdropFilter: 'blur(5px)' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.25 }}
             onClick={onClose}
-            className="fixed inset-0 border border-white/10"
-            style={{ background: 'rgba(9, 9, 15, 0.8)', backdropFilter: 'blur(8px)' }}
           />
 
           {/* Modal */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            className="relative w-full max-w-lg rounded-3xl overflow-hidden"
+            style={{
+              background: 'var(--tierra)',
+              border: '1px solid var(--tierra-line)',
+              boxShadow: '0 32px 80px -16px rgba(38,36,26,0.7)',
+            }}
+            initial={{ opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ type: "spring", duration: 0.5, bounce: 0.3 }}
-            className="relative w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border border-white/[0.08]"
-            style={{ background: 'linear-gradient(to bottom right, #11111a, #09090f)' }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-violet-500 to-cyan-500" />
-            
-            <div className="flex justify-between items-center p-6 pb-4 border-b border-white/[0.05]">
-              <h2 id="modal-title" className="text-xl font-bold text-white">Contanos sobre tu proyecto</h2>
+            {/* Topo texture */}
+            <div className="absolute inset-0 topo-dark opacity-100 pointer-events-none" aria-hidden />
+
+            {/* Header */}
+            <div
+              className="relative flex items-start justify-between px-8 pt-8 pb-6"
+              style={{ borderBottom: '1px solid var(--tierra-line)' }}
+            >
+              <div>
+                <div className="flex items-center gap-2 mb-2 mono text-[10px] uppercase tracking-[0.22em]" style={{ color: 'rgba(241,234,212,0.45)' }}>
+                  <span className="w-5 h-px" style={{ background: 'var(--lima)' }} />
+                  <span>Empezar proyecto</span>
+                </div>
+                <h2 id="modal-title" className="display text-[22px] uppercase" style={{ color: 'var(--crema)' }}>
+                  Contanos tu <span className="serif-it" style={{ color: 'var(--lima)' }}>idea</span>.
+                </h2>
+              </div>
               <button
                 onClick={onClose}
-                className="text-slate-400 hover:text-white transition-colors bg-white/[0.02] hover:bg-white/[0.05] p-2 rounded-full"
-                aria-label="Cerrar modal"
+                aria-label="Cerrar"
+                className="w-8 h-8 rounded-full flex items-center justify-center transition-opacity hover:opacity-70 shrink-0 mt-1"
+                style={{ background: 'rgba(241,234,212,0.08)', border: '1px solid var(--tierra-line)', color: 'var(--crema)' }}
               >
-                <X size={20} />
+                <I.x className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="p-6 space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div className="space-y-1.5">
-                  <label htmlFor="name" className="block text-[13px] font-medium text-slate-300">Nombre o Empresa</label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white placeholder-slate-500 focus:outline-none focus:border-violet-500/50 focus:ring-1 focus:ring-violet-500/50 transition-all text-sm"
-                    placeholder="Tu nombre..."
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label htmlFor="phone" className="block text-[13px] font-medium text-slate-300">Teléfono / Celular</label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    required
-                    value={formData.phone}
-                    onChange={handleChange}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white placeholder-slate-500 focus:outline-none focus:border-violet-500/50 focus:ring-1 focus:ring-violet-500/50 transition-all text-sm"
-                    placeholder="+54 9 261 000 000"
-                  />
-                </div>
-              </div>
+            {/* Form */}
+            <form onSubmit={handleSubmit} className="relative px-8 py-6 space-y-5">
 
-              <div className="space-y-1.5">
-                <label className="block text-[13px] font-medium text-slate-300">¿Qué estás buscando?</label>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {SERVICES.map(svc => (
-                    <label key={svc} className="flex gap-2 items-center cursor-pointer p-2 rounded-lg hover:bg-white/[0.02] transition-colors border border-transparent has-[:checked]:border-violet-500/30 has-[:checked]:bg-violet-500/10">
-                      <input
-                        type="radio"
-                        name="service"
-                        value={svc}
-                        required
-                        checked={formData.service === svc}
-                        onChange={handleChange}
-                        className="text-violet-500 bg-white/[0.05] border-white/[0.1] focus:ring-violet-500/50"
-                      />
-                      <span className="text-[13px] text-slate-300">{svc}</span>
+              {/* Name + Phone */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  { id: 'name', label: 'Nombre o Empresa', type: 'text', placeholder: 'Tu nombre...', required: true },
+                  { id: 'phone', label: 'Teléfono / Celular', type: 'tel', placeholder: '+54 9 261 000 000', required: true },
+                ].map(f => (
+                  <div key={f.id}>
+                    <label htmlFor={f.id} className="block mono text-[10px] uppercase tracking-[0.16em] mb-2" style={{ color: 'rgba(241,234,212,0.55)' }}>
+                      {f.label}
                     </label>
-                  ))}
+                    <input
+                      type={f.type}
+                      id={f.id}
+                      name={f.id}
+                      required={f.required}
+                      value={formData[f.id]}
+                      onChange={handleChange}
+                      placeholder={f.placeholder}
+                      className="w-full px-4 py-2.5 rounded-xl text-[13px] outline-none transition-all"
+                      style={{
+                        background: 'rgba(241,234,212,0.06)',
+                        border: '1px solid var(--tierra-line)',
+                        color: 'var(--crema)',
+                      }}
+                      onFocus={e => { e.target.style.borderColor = 'var(--lima)'; }}
+                      onBlur={e => { e.target.style.borderColor = 'var(--tierra-line)'; }}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {/* Service */}
+              <div>
+                <p className="mono text-[10px] uppercase tracking-[0.16em] mb-3" style={{ color: 'rgba(241,234,212,0.55)' }}>
+                  ¿Qué estás buscando?
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {SERVICES.map(svc => {
+                    const selected = formData.service === svc;
+                    return (
+                      <label
+                        key={svc}
+                        className="flex items-center gap-2 px-3 py-2 rounded-xl cursor-pointer transition-all"
+                        style={{
+                          background: selected ? 'rgba(201,162,74,0.12)' : 'rgba(241,234,212,0.04)',
+                          border: `1px solid ${selected ? 'var(--lima)' : 'var(--tierra-line)'}`,
+                        }}
+                      >
+                        <input
+                          type="radio"
+                          name="service"
+                          value={svc}
+                          required
+                          checked={selected}
+                          onChange={handleChange}
+                          className="sr-only"
+                        />
+                        <span
+                          className="w-3.5 h-3.5 rounded-full shrink-0 flex items-center justify-center"
+                          style={{
+                            border: `1.5px solid ${selected ? 'var(--lima)' : 'rgba(241,234,212,0.3)'}`,
+                            background: selected ? 'var(--lima)' : 'transparent',
+                          }}
+                        >
+                          {selected && <span className="w-1.5 h-1.5 rounded-full" style={{ background: 'var(--ink)' }} />}
+                        </span>
+                        <span className="mono text-[11px] uppercase tracking-widest" style={{ color: selected ? 'var(--lima)' : 'rgba(241,234,212,0.65)' }}>
+                          {svc}
+                        </span>
+                      </label>
+                    );
+                  })}
                 </div>
               </div>
 
-              <div className="space-y-1.5">
-                <label htmlFor="details" className="block text-[13px] font-medium text-slate-300">Descripción detallada</label>
+              {/* Details */}
+              <div>
+                <label htmlFor="details" className="block mono text-[10px] uppercase tracking-[0.16em] mb-2" style={{ color: 'rgba(241,234,212,0.55)' }}>
+                  Descripción detallada
+                </label>
                 <textarea
                   id="details"
                   name="details"
-                  rows={4}
+                  rows={3}
                   required
                   value={formData.details}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white placeholder-slate-500 focus:outline-none focus:border-violet-500/50 focus:ring-1 focus:ring-violet-500/50 transition-all text-sm resize-none"
-                  placeholder="Contanos un poco más sobre el proyecto, tus objetivos, o cualquier idea que tengas en mente..."
+                  placeholder="Contanos sobre el proyecto, tus objetivos o cualquier idea en mente..."
+                  className="w-full px-4 py-3 rounded-xl text-[13px] outline-none transition-all resize-none"
+                  style={{
+                    background: 'rgba(241,234,212,0.06)',
+                    border: '1px solid var(--tierra-line)',
+                    color: 'var(--crema)',
+                  }}
+                  onFocus={e => { e.target.style.borderColor = 'var(--lima)'; }}
+                  onBlur={e => { e.target.style.borderColor = 'var(--tierra-line)'; }}
                 />
               </div>
 
-              <div className="pt-2">
-                <button
-                  type="submit"
-                  className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-white text-sm transition-all duration-200 active:scale-[0.98] shadow-lg shadow-violet-500/20"
-                  style={{ background: 'linear-gradient(135deg, #7C3AED, #6D28D9)' }}
-                  onMouseEnter={e => { e.currentTarget.style.background = 'linear-gradient(135deg, #8B5CF6, #7C3AED)'; }}
-                  onMouseLeave={e => { e.currentTarget.style.background = 'linear-gradient(135deg, #7C3AED, #6D28D9)'; }}
-                >
-                  Enviar y hablar por WhatsApp
-                  <Send size={15} />
-                </button>
-              </div>
+              {/* Submit */}
+              <button
+                type="submit"
+                className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl display-tight text-[13px] uppercase tracking-widest transition-opacity hover:opacity-85 active:opacity-70"
+                style={{ background: 'var(--lima)', color: 'var(--ink)' }}
+              >
+                Enviar y hablar por WhatsApp
+
+                <span className="w-7 h-7 rounded-full flex items-center justify-center shrink-0" style={{ background: 'var(--ink)', color: 'var(--lima)' }}>
+                  <I.whatsapp className="w-3.5 h-3.5" />
+                </span>
+              </button>
+
             </form>
           </motion.div>
         </div>

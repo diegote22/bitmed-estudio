@@ -1,33 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { initializeApp } from 'firebase/app';
-import {
-  getAuth,
-  signInWithCustomToken,
-  signInAnonymously,
-  onAuthStateChanged,
-  signOut,
-  GoogleAuthProvider,
-  signInWithPopup,
-} from 'firebase/auth';
-import {
-  getFirestore,
-  collection,
-  doc,
-  onSnapshot,
-  updateDoc,
-  arrayUnion,
-  arrayRemove,
-  query,
-  limit,
-} from 'firebase/firestore';
+import { ReactLenis } from 'lenis/react';
 
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Services from './components/Services';
 import Process from './components/Process';
 import Portfolio from './components/Portfolio';
-import Testimonials from './components/Testimonials';
+import Staff from './components/Staff';
+import NosotrosPage from './components/NosotrosPage';
 import AutomationSection from './components/AutomationSection';
 import CTABanner from './components/CTABanner';
 import FAQ from './components/FAQ';
@@ -36,56 +17,32 @@ import Blog from './components/Blog';
 import BlogPostPage from './components/BlogPostPage';
 import Footer from './components/Footer';
 import ContactModal from './components/ContactModal';
-import BackgroundEffect from './components/BackgroundEffect';
 import WhatsAppButton from './components/WhatsAppButton';
 import TrustStrip from './components/TrustStrip';
-import CursorTrail from './components/CursorTrail';
+import DiaDelTrabajadorModal from './components/DiaDelTrabajadorModal';
 import { trackScrollDepth } from './lib/analytics';
 
-// ── Firebase init ──────────────────────────────────────────────────────────
-let app, auth, db;
-try {
-  const firebaseConfig =
-    typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-  if (firebaseConfig) {
-    app = initializeApp(firebaseConfig);
-    auth = getAuth(app);
-    db = getFirestore(app);
-  }
-} catch (err) {
-  console.warn('Firebase no configurado localmente.', err);
-}
-const appId = typeof __app_id !== 'undefined' ? __app_id : 'bit-med-estudio';
-
-// ── Fallback projects (when Firestore not available) ───────────────────────
-const FALLBACK_PROJECTS = [
-  { id: '1', title: 'Gym Godoy Cruz Reservas', thumbnail: '/images/gym_godoy_cruz_reservas.png', url: 'https://gymgodoycruzreservas.netlify.app/', tags: ['React', 'Tailwind'], likes: [] },
-  { id: '2', title: 'Mendoza Al Mundo', thumbnail: '/images/mendoza_al_mundo.png', url: 'https://mendozaalmundo.netlify.app/', tags: ['React', 'Tailwind'], likes: [] },
-  { id: '3', title: 'Mendoza City Tours', thumbnail: '/images/mendoza-city-tours.png', url: 'https://mendoza-city-tours.netlify.app/', tags: ['React', 'Framer'], likes: [] },
-  { id: '4', title: 'Zippy Lokum', thumbnail: '/images/zippy-lokum.png', url: 'https://zippy-lokum-ae3d75.netlify.app/#', tags: ['HTML', 'CSS'], likes: [] },
-  { id: '5', title: 'Web Responsive Saboniss', thumbnail: '/images/web-responsive-saboniss.png', url: 'https://web-responsive-saboniss.netlify.app/', tags: ['React', 'CSS'], likes: [] },
-  { id: '6', title: 'Los 18 de Ivan Heras', thumbnail: '/images/los-18-de-ivan-heras.png', url: 'https://los-18-de-ivan-heras.netlify.app/', tags: ['React', 'Evento'], likes: [] },
-  { id: '7', title: 'Banco del Este', thumbnail: '/images/banco-del-este.png', url: 'https://banco-del-este.netlify.app/', tags: ['React', 'Finanzas'], likes: [] },
-];
-
-// ── App ────────────────────────────────────────────────────────────────────
-// ── Simple client-side routing (no React Router needed) ───────────────────
 function getInitialSlug() {
-  const hash = window.location.hash; // e.g. #/blog/mi-articulo
+  const hash = window.location.hash;
   const match = hash.match(/^#\/blog\/(.+)$/);
   return match ? match[1] : null;
 }
 
+function getInitialPage() {
+  return window.location.hash === '#/nosotros' ? 'nosotros' : null;
+}
+
 export default function App() {
-  const [user, setUser] = useState(null);
-  const [projects, setProjects] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [blogSlug, setBlogSlug] = useState(getInitialSlug);
+  const [currentPage, setCurrentPage] = useState(getInitialPage);
+  const [mode, setMode] = useState('dark');
 
-  // Handle browser back/forward for blog posts
   useEffect(() => {
-    const onPop = () => setBlogSlug(getInitialSlug());
+    const onPop = () => {
+      setBlogSlug(getInitialSlug());
+      setCurrentPage(getInitialPage());
+    };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
@@ -100,50 +57,19 @@ export default function App() {
     setBlogSlug(null);
   };
 
-  // Auth
-  useEffect(() => {
-    if (!auth) {
-      setUser({ isAnonymous: false, photoURL: null, uid: 'local-admin' });
-      return;
-    }
-    const init = async () => {
-      try {
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-      } catch (err) {
-        console.error('Auth error:', err);
-      }
-    };
-    init();
-    return onAuthStateChanged(auth, setUser);
-  }, []);
+  const openNosotros = () => {
+    window.history.pushState({}, '', '#/nosotros');
+    setCurrentPage('nosotros');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-  // Firestore projects
-  useEffect(() => {
-    if (!user) return;
-    if (!db) {
-      setProjects(FALLBACK_PROJECTS);
-      setLoading(false);
-      return;
-    }
-    const ref = collection(db, 'artifacts', appId, 'public', 'data', 'showcase');
-    return onSnapshot(
-      query(ref, limit(10)),
-      (snap) => {
-        setProjects(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
-        setLoading(false);
-      },
-      () => {
-        setProjects(FALLBACK_PROJECTS);
-        setLoading(false);
-      },
-    );
-  }, [user]);
+  const closeNosotros = () => {
+    window.history.pushState({}, '', window.location.pathname);
+    setCurrentPage(null);
+  };
 
-  // ── Scroll depth tracking ──────────────────────────────────────────────────
+  useEffect(() => { document.body.dataset.mode = mode; }, [mode]);
+
   useEffect(() => {
     const MILESTONES = [25, 50, 75, 90];
     const onScroll = () => {
@@ -156,91 +82,52 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const loginWithGoogle = async () => {
-    if (!auth) return;
-    try {
-      await signInWithPopup(auth, new GoogleAuthProvider());
-    } catch (err) {
-      console.error('Google login error:', err);
-    }
-  };
-
-  const handleLogout = () => {
-    if (auth) signOut(auth);
-    else setUser(null);
-  };
-
-  const handleLike = async (projectId, currentLikes = []) => {
-    if (!user || user.isAnonymous) return;
-    const hasLiked = currentLikes.includes(user.uid);
-
-    if (!db) {
-      setProjects((prev) =>
-        prev.map((p) => {
-          if (p.id !== projectId) return p;
-          return {
-            ...p,
-            likes: hasLiked
-              ? p.likes.filter((id) => id !== user.uid)
-              : [...p.likes, user.uid],
-          };
-        }),
-      );
-      return;
-    }
-    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'showcase', projectId);
-    await updateDoc(docRef, {
-      likes: hasLiked ? arrayRemove(user.uid) : arrayUnion(user.uid),
-    }).catch(console.error);
-  };
-
   return (
+    <ReactLenis root options={{ duration: 1.2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true }}>
     <MotionConfig reducedMotion="user">
-      {/* Global fixed background: aurora blobs + grain (via body::after in index.css) */}
-      <CursorTrail />
-      <BackgroundEffect />
-
-      <div className="relative min-h-screen text-white antialiased overflow-x-hidden" style={{ zIndex: 0 }}>
-        {/* Skip to content – accessibility */}
+      <div className="relative min-h-screen antialiased overflow-x-hidden" style={{ zIndex: 0 }}>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-violet-600 focus:text-white focus:rounded-lg focus:text-sm focus:font-semibold"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-black focus:text-white focus:rounded-lg focus:text-sm focus:font-semibold"
         >
           Saltar al contenido principal
         </a>
 
-        <Navbar user={user} onLogin={loginWithGoogle} onLogout={handleLogout} />
+        <Navbar
+          onContactClick={() => setIsContactModalOpen(true)}
+          onNosotrosClick={openNosotros}
+          mode={mode}
+          onModeChange={setMode}
+        />
 
         <main id="main-content">
           {blogSlug ? (
             <BlogPostPage slug={blogSlug} onBack={closePost} />
+          ) : currentPage === 'nosotros' ? (
+            <NosotrosPage onBack={closeNosotros} />
           ) : (
             <>
-              <Hero onContactClick={() => setIsContactModalOpen(true)} />
-              <TrustStrip />
+              <Hero onContactClick={() => setIsContactModalOpen(true)} mode={mode} onModeChange={setMode} />
+              <TrustStrip mode={mode} />
               <Services />
               <Pricing onContactClick={() => setIsContactModalOpen(true)} />
               <Process />
-              <Portfolio
-                projects={projects}
-                user={user}
-                onLike={handleLike}
-                loading={loading}
-                onLogin={loginWithGoogle}
-              />
-              <Testimonials />
+              <Staff onNosotrosClick={openNosotros} />
+              <Portfolio />
               <FAQ />
-              <AutomationSection />
+              <AutomationSection onContactClick={() => setIsContactModalOpen(true)} />
               <Blog onPostClick={openPost} />
               <CTABanner />
             </>
           )}
         </main>
 
-        <WhatsAppButton />
         <Footer />
         <ContactModal isOpen={isContactModalOpen} onClose={() => setIsContactModalOpen(false)} />
       </div>
+      <WhatsAppButton />
+      <DiaDelTrabajadorModal />
     </MotionConfig>
+    </ReactLenis>
   );
 }

@@ -1,170 +1,134 @@
-import React, { useRef } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Layout, ShoppingBag, Globe, Cpu, Zap, ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import I from '../lib/icons';
 
 const SERVICES = [
   {
-    Icon: Layout,
-    title: 'Landing Pages',
-    tag: 'Conversión',
-    accent: '#8B5CF6',
-    desc: 'Creamos landing pages en días según tus necesidades, optimizadas para el SEO y diseñadas para captar al público.',
+    n: '01', icon: 'layout', title: 'Landing Pages',
+    desc: 'Páginas de alto impacto pensadas para convertir. Copy, diseño y desarrollo en un solo entregable.',
+    tags: ['Copy + Diseño', 'Animaciones', 'SEO básico'], accent: 'var(--ocre)',
   },
   {
-    Icon: ShoppingBag,
-    title: 'E-commerce',
-    tag: 'Ventas',
-    accent: '#06B6D4',
-    desc: 'Tiendas online con checkout optimizado, gestión de stock automática y experiencia de compra premium que genera ventas mientras dormís.',
+    n: '02', icon: 'palette', title: 'Branding & Identidad',
+    desc: 'Sistema visual completo: logo, paleta, tipografía y guías de uso. Identidad que aguanta años.',
+    tags: ['Logo', 'Sistema', 'Guidelines'], accent: 'var(--lima-deep)',
   },
   {
-    Icon: Globe,
-    title: 'Soluciones Web',
-    tag: 'Escalabilidad',
-    accent: '#F59E0B',
-    desc: 'Portales, plataformas y sistemas web a medida. Desde MVPs rápidos hasta productos empresariales robustos y escalables.',
+    n: '03', icon: 'shop', title: 'E-commerce',
+    desc: 'Tiendas online con pasarela de pago, gestión de stock y panel de admin. Vender desde el día uno.',
+    tags: ['MP / Stripe', 'Stock', 'Admin'], accent: 'var(--ocre-deep)',
   },
   {
-    Icon: Cpu,
-    title: 'Micro SaaS',
-    tag: 'Producto',
-    accent: '#10B981',
-    desc: 'Construimos tu producto digital desde cero: validación, diseño, desarrollo y lanzamiento al mercado con estrategia real.',
+    n: '04', icon: 'globe', title: 'Soluciones Web',
+    desc: 'Aplicaciones full-stack a medida: dashboards, portales internos, sistemas de reservas, CRM.',
+    tags: ['Full-stack', 'Auth', 'Dashboards'], accent: 'var(--ink-soft)',
   },
   {
-    Icon: Zap,
-    title: 'Automatizaciones',
-    tag: 'Eficiencia',
-    accent: '#EC4899',
-    desc: 'Integramos y automatizamos tus procesos con n8n e IA. Tu negocio corriendo en piloto automático, sin errores humanos ni tiempo perdido.',
+    n: '05', icon: 'layers', title: 'Micro SaaS',
+    desc: 'Producto digital propio o whitelabel. Subscripciones, multi-tenant y onboarding automatizado.',
+    tags: ['Subs', 'Multi-tenant', 'API'], accent: 'var(--ocre)',
+  },
+  {
+    n: '06', icon: 'zap', title: 'Automatizaciones IA',
+    desc: 'Conectamos formularios, CRM, WhatsApp, Slack y Gmail con n8n e IA. Cero intervención manual.',
+    tags: ['n8n', 'OpenAI', 'WhatsApp'], accent: 'var(--lima-deep)',
   },
 ];
 
-// 3-D tilt card
-function TiltCard({ children, className, style: extraStyle }) {
-  const ref = useRef(null);
-  const shouldReduce = useReducedMotion();
-
-  const handleMouseMove = (e) => {
-    if (shouldReduce || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width  - 0.5) * 14;
-    const y = ((e.clientY - rect.top)  / rect.height - 0.5) * -14;
-    ref.current.style.transform = `perspective(900px) rotateY(${x}deg) rotateX(${y}deg) translateY(-4px)`;
-    ref.current.style.transition = 'transform 0.05s linear';
-  };
-
-  const handleMouseLeave = () => {
-    if (!ref.current) return;
-    ref.current.style.transform = '';
-    ref.current.style.transition = 'transform 0.45s cubic-bezier(0.25,0.46,0.45,0.94)';
-  };
-
-  return (
-    <div
-      ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className={`relative shimmer-hover ${className}`}
-      style={{ transformStyle: 'preserve-3d', willChange: 'transform', ...extraStyle }}
-    >
-      {children}
-    </div>
-  );
-}
+const ICON_MAP = {
+  layout: I.layout, palette: I.palette, shop: I.shop,
+  globe: I.globe,   layers: I.layers,   zap: I.zap,
+};
 
 export default function Services() {
   return (
-    <section id="servicios" className="py-24 px-4 sm:px-6" aria-labelledby="services-heading">
-      <div className="max-w-7xl mx-auto">
+    <section id="servicios" className="py-24 px-5 sm:px-8 paper relative overflow-hidden">
+      <div className="absolute inset-0 topo opacity-40 pointer-events-none" aria-hidden />
+      <div className="max-w-[1320px] mx-auto relative">
 
-        {/* Header */}
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="inline-block px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-400 text-xs font-semibold uppercase tracking-widest mb-4">
-            Servicios
-          </span>
-          <h2
-            id="services-heading"
-            className="font-display font-black tracking-tight mb-4"
-            style={{ fontSize: 'clamp(2.2rem, 5vw, 3.5rem)', textWrap: 'balance' }}
+        <header className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-14 items-end">
+          <div className="lg:col-span-8">
+            <motion.div
+              className="flex items-center gap-3 mb-5 mono text-[11px] uppercase tracking-[0.22em]"
+              style={{ color: 'var(--muted)' }}
+              initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }} transition={{ duration: 0.5 }}
+            >
+              <span className="w-8 h-px" style={{ background: 'var(--ocre)' }} />
+              <span>[ §02 — Servicios ]</span>
+            </motion.div>
+            <motion.h2
+              className="display text-[clamp(40px,7vw,96px)] ink-text"
+              style={{ lineHeight: 1.05, color: 'var(--ink)' }}
+              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.05 }}
+            >
+              <span>Todo lo que tu marca</span><br />
+              <span>necesita, </span>
+              <span style={{
+                background: 'var(--lima)', color: 'var(--ink)',
+                padding: '0.12em 0.14em 0.22em', lineHeight: 1.35,
+                boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone',
+              }}>bajo un mismo techo</span>
+              <span style={{ color: 'var(--ocre)' }}>.</span>
+            </motion.h2>
+          </div>
+          <motion.p
+            className="lg:col-span-4 serif-it text-[18px] leading-snug ink-soft-text"
+            style={{ color: 'var(--ink-soft)' }}
+            initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }}
           >
-            Todo lo que tu negocio<br />necesita en la web
-          </h2>
-          <p className="text-slate-400 text-lg max-w-xl mx-auto">
-            Un equipo boutique especializado en cinco áreas clave del desarrollo digital moderno.
-          </p>
-        </motion.div>
+            Seis capas de trabajo conectadas. Vos elegís cuál necesitás — nosotros las hacemos hablar entre sí.
+          </motion.p>
+        </header>
 
-        {/* Cards grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {SERVICES.map((svc, i) => {
-            const isLast = i === SERVICES.length - 1;
+        <div
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px light-grid"
+          style={{ background: 'var(--crema-edge)', border: '1px solid var(--crema-edge)' }}
+        >
+          {SERVICES.map((s, idx) => {
+            const Ico = ICON_MAP[s.icon];
             return (
-              <motion.div
-                key={svc.title}
-                initial={{ opacity: 0, y: 32 }}
+              <motion.article
+                key={s.n}
+                className="light-card group relative p-7 transition-colors duration-200 cursor-default"
+                style={{ background: '#FAF4E4' }}
+                onMouseEnter={e => { e.currentTarget.style.background = 'var(--crema)'; }}
+                onMouseLeave={e => { e.currentTarget.style.background = '#FAF4E4'; }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.5, delay: i * 0.07 }}
-                className={isLast ? 'sm:col-span-2 lg:col-span-1 lg:col-start-2' : ''}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.06 }}
               >
-                <TiltCard
-                  className="group h-full p-7 rounded-2xl cursor-default border border-white/[0.07] hover:border-white/[0.14] transition-colors duration-300"
-                  style={{ background: 'rgba(255,255,255,0.025)' }}
-                >
-                  {/* Hover glow */}
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-400 pointer-events-none"
-                    style={{ background: `radial-gradient(circle at 50% 0%, ${svc.accent}08, transparent 65%)` }}
-                  />
-
-                  <div className="relative">
-                    {/* Icon */}
-                    <div
-                      className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 transition-all duration-300"
-                      style={{
-                        background: `${svc.accent}15`,
-                        color: svc.accent,
-                        boxShadow: `0 0 0 0 ${svc.accent}00`,
-                      }}
-                      onMouseEnter={e => { e.currentTarget.style.boxShadow = `0 4px 20px ${svc.accent}30`; e.currentTarget.style.background = `${svc.accent}25`; }}
-                      onMouseLeave={e => { e.currentTarget.style.boxShadow = `0 0 0 0 ${svc.accent}00`; e.currentTarget.style.background = `${svc.accent}15`; }}
-                    >
-                      <svc.Icon size={22} aria-hidden="true" />
-                    </div>
-
-                    {/* Tag */}
+                <div className="flex items-start justify-between mb-6">
+                  <span className="mono text-[11px] tracking-[0.18em] muted-text" style={{ color: 'var(--muted)' }}>
+                    {s.n} / 06
+                  </span>
+                  <Ico className="w-7 h-7" style={{ color: s.accent }} />
+                </div>
+                <h3 className="display-tight text-[28px] leading-[1] mb-3 uppercase ink-text" style={{ color: 'var(--ink)' }}>
+                  {s.title}
+                </h3>
+                <p className="text-[14px] leading-relaxed mb-5 ink-soft-text" style={{ color: 'var(--ink-soft)' }}>
+                  {s.desc}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {s.tags.map(t => (
                     <span
-                      className="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider mb-3"
-                      style={{ background: `${svc.accent}12`, color: svc.accent }}
+                      key={t}
+                      className="chip-soft px-2.5 py-1 rounded-full text-[11px] mono uppercase tracking-[0.1em]"
+                      style={{ background: 'var(--crema-soft)', color: 'var(--ink-soft)', border: '1px solid var(--crema-edge)' }}
                     >
-                      {svc.tag}
+                      {t}
                     </span>
-
-                    <h3 className="text-xl font-bold text-white mb-2">{svc.title}</h3>
-                    <p className="text-slate-400 text-sm leading-relaxed mb-5">{svc.desc}</p>
-
-                    <span
-                      className="flex items-center gap-1.5 text-sm font-semibold transition-all duration-200 group-hover:gap-2.5"
-                      style={{ color: `${svc.accent}80` }}
-                      aria-hidden="true"
-                    >
-                      Explorar
-                      <ArrowUpRight
-                        size={14}
-                        className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      />
-                    </span>
-                  </div>
-                </TiltCard>
-              </motion.div>
+                  ))}
+                </div>
+                <div className="absolute top-7 right-7 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: 'var(--ink)', color: 'var(--lima)' }}>
+                    <I.arrowUR className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </motion.article>
             );
           })}
         </div>
