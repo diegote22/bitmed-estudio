@@ -6,499 +6,76 @@
     <title>404 — Página no encontrada | Bit.Med Estudio</title>
     <meta name="description" content="Esta página no existe. Volvé al inicio de Bit.Med Estudio." />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0f2a21" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <style>
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
       :root {
-        --bg:      #09090F;
-        --violet:  #8B5CF6;
-        --cyan:    #06B6D4;
-        --amber:   #F59E0B;
-        --text:    #f8fafc;
-        --muted:   #64748b;
-        --font-display: 'Syne', ui-sans-serif, sans-serif;
-        --font-body:    'DM Sans', ui-sans-serif, sans-serif;
+        --forest-900: #0f2a21; --forest-800: #173a2d; --forest-700: #25513f;
+        --lime-400: #c6f24e; --lime-500: #b3e03a;
+        --on-forest: #f3f6ef; --on-forest-muted: #a9bcb1; --ink: #0f1a14;
+        --font-sans: "Inter Tight", Inter, system-ui, sans-serif;
+        --font-serif: "Instrument Serif", Georgia, serif;
       }
-
-      html { scroll-behavior: smooth; }
-
       body {
-        background-color: var(--bg);
-        color: var(--text);
-        font-family: var(--font-body);
-        -webkit-font-smoothing: antialiased;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
+        min-height: 100vh; min-height: 100dvh;
+        background: var(--forest-900); color: var(--on-forest);
+        font-family: var(--font-sans); -webkit-font-smoothing: antialiased;
+        display: flex; flex-direction: column; overflow-x: hidden;
       }
-
-      /* ── Grain overlay ─────────────────────────────────────────────── */
-      body::after {
-        content: '';
-        position: fixed;
-        inset: 0;
-        z-index: 9998;
-        pointer-events: none;
-        background-image:
-          radial-gradient(circle, rgba(255,255,255,0.14) 0.5px, transparent 0.5px),
-          radial-gradient(circle, rgba(255,255,255,0.07) 0.5px, transparent 0.5px);
-        background-size: 3px 3px, 7px 7px;
-        background-position: 0 0, 1.5px 1.5px;
-        opacity: 0.11;
-      }
-
-      /* ── Dot grid ──────────────────────────────────────────────────── */
-      body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        z-index: 0;
-        pointer-events: none;
-        background-image: radial-gradient(rgba(255,255,255,0.055) 1px, transparent 1px);
-        background-size: 40px 40px;
-      }
-
-      /* ── Aurora blobs ──────────────────────────────────────────────── */
-      .aurora {
-        position: fixed;
-        inset: 0;
-        z-index: 0;
-        pointer-events: none;
-        overflow: hidden;
-      }
-
-      .blob {
-        position: absolute;
-        border-radius: 50%;
-        filter: blur(70px);
-        will-change: transform;
-      }
-
-      .blob-violet {
-        top: -15%;
-        left: -15%;
-        width: 70vw;
-        height: 65vh;
-        background: radial-gradient(ellipse, rgba(139,92,246,0.16) 0%, transparent 70%);
-        animation: drift-v 26s ease-in-out infinite;
-      }
-
-      .blob-cyan {
-        bottom: -20%;
-        right: -15%;
-        width: 65vw;
-        height: 60vh;
-        background: radial-gradient(ellipse, rgba(6,182,212,0.11) 0%, transparent 70%);
-        animation: drift-c 32s ease-in-out infinite;
-        animation-delay: 5s;
-      }
-
-      .blob-amber {
-        top: 30%;
-        right: -5%;
-        width: 45vw;
-        height: 45vh;
-        background: radial-gradient(ellipse, rgba(245,158,11,0.07) 0%, transparent 70%);
-        animation: drift-v 22s ease-in-out infinite;
-        animation-delay: 9s;
-      }
-
-      @keyframes drift-v {
-        0%, 100% { transform: translate(0, 0) scale(1); }
-        33%  { transform: translate(40px, -28px) scale(1.06); }
-        66%  { transform: translate(-20px, 18px) scale(0.95); }
-      }
-
-      @keyframes drift-c {
-        0%, 100% { transform: translate(0, 0) scale(1); }
-        33%  { transform: translate(-35px, 24px) scale(0.93); }
-        66%  { transform: translate(18px, -16px) scale(1.05); }
-      }
-
-      /* ── Layout ────────────────────────────────────────────────────── */
-      .page {
-        position: relative;
-        z-index: 10;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        padding: 2rem 1.5rem;
-        max-width: 560px;
-        width: 100%;
-        animation: fade-in 0.7s ease both;
-      }
-
-      @keyframes fade-in {
-        from { opacity: 0; transform: translateY(24px); }
-        to   { opacity: 1; transform: translateY(0); }
-      }
-
-      /* ── Logo ──────────────────────────────────────────────────────── */
-      .logo {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        text-decoration: none;
-        margin-bottom: 3.5rem;
-        animation: fade-in 0.5s ease both;
-      }
-
-      .logo-mark {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
-        background: linear-gradient(135deg, var(--violet), var(--cyan));
-        box-shadow: 0 4px 16px rgba(139,92,246,0.3);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-      }
-
-      .logo-mark span {
-        color: #fff;
-        font-family: var(--font-display);
-        font-weight: 800;
-        font-size: 15px;
-        line-height: 1;
-      }
-
-      .logo-text {
-        font-size: 15px;
-        font-weight: 700;
-        color: var(--text);
-      }
-
-      .logo-text em {
-        color: var(--violet);
-        font-style: normal;
-      }
-
-      .logo-text small {
-        color: var(--muted);
-        font-weight: 400;
-      }
-
-      /* ── 404 number ────────────────────────────────────────────────── */
-      .error-code {
-        position: relative;
-        font-family: var(--font-display);
-        font-weight: 800;
-        font-size: clamp(7rem, 25vw, 11rem);
-        line-height: 1;
-        letter-spacing: -0.04em;
-        margin-bottom: 0.25rem;
-        user-select: none;
-      }
-
-      /* Main gradient text */
-      .error-code-main {
-        background: linear-gradient(135deg, var(--violet) 0%, var(--cyan) 60%, var(--amber) 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        display: block;
-        position: relative;
-        z-index: 2;
-        animation: breathe 4s ease-in-out infinite;
-      }
-
-      @keyframes breathe {
-        0%, 100% { filter: brightness(1); }
-        50%       { filter: brightness(1.15) drop-shadow(0 0 40px rgba(139,92,246,0.4)); }
-      }
-
-      /* Glitch layers */
-      .error-code::before,
-      .error-code::after {
-        content: '404';
-        position: absolute;
-        inset: 0;
-        font-family: var(--font-display);
-        font-weight: 800;
-        font-size: inherit;
-        letter-spacing: inherit;
-        line-height: 1;
-        display: block;
-      }
-
-      .error-code::before {
-        color: var(--violet);
-        opacity: 0;
-        animation: glitch-before 7s steps(1) infinite;
-      }
-
-      .error-code::after {
-        color: var(--cyan);
-        opacity: 0;
-        animation: glitch-after 7s steps(1) infinite;
-        animation-delay: 0.1s;
-      }
-
-      @keyframes glitch-before {
-        0%, 88%, 100% { opacity: 0; clip-path: inset(100% 0 0 0); transform: translateX(0); }
-        90%  { opacity: 0.6; clip-path: inset(20% 0 55% 0); transform: translateX(-5px); }
-        92%  { opacity: 0.6; clip-path: inset(60% 0 15% 0); transform: translateX(3px); }
-        94%  { opacity: 0; }
-      }
-
-      @keyframes glitch-after {
-        0%, 88%, 100% { opacity: 0; clip-path: inset(100% 0 0 0); transform: translateX(0); }
-        90%  { opacity: 0.5; clip-path: inset(50% 0 30% 0); transform: translateX(5px); }
-        92%  { opacity: 0.5; clip-path: inset(10% 0 70% 0); transform: translateX(-3px); }
-        94%  { opacity: 0; }
-      }
-
-      /* ── Text content ──────────────────────────────────────────────── */
-      .badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 6px 14px;
-        border-radius: 100px;
-        background: rgba(255,255,255,0.05);
-        border: 1px solid rgba(255,255,255,0.08);
-        color: #94a3b8;
-        font-size: 11px;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        font-family: monospace;
-        margin-bottom: 1.25rem;
-        animation: fade-in 0.6s ease 0.15s both;
-      }
-
-      .badge-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--violet);
-        animation: pulse 2s ease-in-out infinite;
-      }
-
-      @keyframes pulse {
-        0%, 100% { opacity: 1; transform: scale(1); }
-        50%       { opacity: 0.4; transform: scale(0.7); }
-      }
-
-      .headline {
-        font-family: var(--font-display);
-        font-weight: 800;
-        font-size: clamp(1.6rem, 5vw, 2.4rem);
-        letter-spacing: -0.02em;
-        line-height: 1.15;
-        color: var(--text);
-        margin-bottom: 1rem;
-        animation: fade-in 0.6s ease 0.2s both;
-      }
-
-      .subtext {
-        color: var(--muted);
-        font-size: 1rem;
-        line-height: 1.7;
-        max-width: 380px;
-        margin: 0 auto 2.5rem;
-        animation: fade-in 0.6s ease 0.28s both;
-      }
-
-      /* ── Actions ───────────────────────────────────────────────────── */
-      .actions {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        width: 100%;
-        max-width: 320px;
-        animation: fade-in 0.6s ease 0.36s both;
-      }
-
-      .btn-primary {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 14px 24px;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #7C3AED, #6D28D9);
-        color: #fff;
-        font-weight: 700;
-        font-size: 15px;
-        font-family: var(--font-body);
-        text-decoration: none;
-        transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
-        box-shadow: 0 8px 24px rgba(124,58,237,0.3);
-        min-height: 52px;
-        border: none;
-        cursor: pointer;
-      }
-
-      .btn-primary:hover {
-        background: linear-gradient(135deg, #8B5CF6, #7C3AED);
-        box-shadow: 0 12px 32px rgba(124,58,237,0.45);
-      }
-
-      .btn-primary:active {
-        transform: scale(0.97);
-      }
-
-      .btn-secondary {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 14px 24px;
-        border-radius: 14px;
-        background: rgba(255,255,255,0.04);
-        border: 1px solid rgba(255,255,255,0.09);
-        color: #94a3b8;
-        font-weight: 600;
-        font-size: 14px;
-        font-family: var(--font-body);
-        text-decoration: none;
-        transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
-        min-height: 52px;
-        cursor: pointer;
-      }
-
-      .btn-secondary:hover {
-        background: rgba(255,255,255,0.08);
-        border-color: rgba(255,255,255,0.18);
-        color: var(--text);
-      }
-
-      .btn-secondary:active {
-        transform: scale(0.97);
-      }
-
-      /* ── Arrow icon ────────────────────────────────────────────────── */
-      .arrow { display: inline-block; transition: transform 0.2s; }
-      .btn-primary:hover .arrow { transform: translateX(3px); }
-
-      /* ── Divider ───────────────────────────────────────────────────── */
-      .divider {
-        width: 100%;
-        max-width: 320px;
-        height: 1px;
-        background: rgba(255,255,255,0.06);
-        margin: 1rem 0;
-        animation: fade-in 0.6s ease 0.44s both;
-      }
-
-      /* ── Bottom links ──────────────────────────────────────────────── */
-      .bottom-links {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        animation: fade-in 0.6s ease 0.5s both;
-      }
-
-      .bottom-links a {
-        color: #475569;
-        font-size: 12px;
-        text-decoration: none;
-        transition: color 0.15s;
-      }
-
-      .bottom-links a:hover { color: #94a3b8; }
-
-      /* ── Responsive ────────────────────────────────────────────────── */
-      @media (min-width: 480px) {
-        .actions {
-          flex-direction: row;
-          max-width: 100%;
-        }
-
-        .btn-primary,
-        .btn-secondary {
-          flex: 1;
-        }
-      }
-
-      /* ── Reduced motion ────────────────────────────────────────────── */
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.01ms !important;
-        }
+      :focus-visible { outline: 2px solid var(--lime-400); outline-offset: 3px; border-radius: 4px; }
+      .bar { height: 72px; display: flex; align-items: center; padding: 0 48px; }
+      .logo { color: var(--on-forest); text-decoration: none; font: 600 20px/1 var(--font-sans); letter-spacing: -.02em; }
+      .logo b { color: var(--lime-400); font-weight: 600; }
+      .logo small { font-size: 14px; font-weight: 400; color: var(--on-forest-muted); letter-spacing: 0; }
+      main { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 1200px; width: 100%; margin: 0 auto; padding: 48px; position: relative; }
+      .code { font: 400 clamp(120px, 24vw, 280px)/.85 var(--font-serif); font-style: italic; color: var(--forest-800); position: absolute; right: 48px; bottom: 24px; user-select: none; }
+      .eyebrow { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 10px; border-radius: 999px; background: var(--forest-800); font: 600 11px/16px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; align-self: flex-start; }
+      .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--lime-400); }
+      h1 { font: 500 64px/68px var(--font-sans); letter-spacing: -.03em; margin: 18px 0 20px; max-width: 720px; position: relative; }
+      h1 em { font-family: var(--font-serif); font-weight: 400; letter-spacing: 0; }
+      p { font-size: 17px; line-height: 27px; color: var(--on-forest-muted); max-width: 480px; position: relative; }
+      .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; position: relative; }
+      .btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; border-radius: 999px; font: 500 14px/20px var(--font-sans); text-decoration: none; white-space: nowrap; transition: background .15s, border-color .15s; }
+      .btn-primary { background: var(--lime-400); color: var(--ink); padding: 0 6px 0 20px; }
+      .btn-primary:hover { background: var(--lime-500); }
+      .btn-primary .arrow { width: 32px; height: 32px; border-radius: 999px; background: var(--forest-900); color: var(--lime-400); display: grid; place-items: center; }
+      .btn-ghost { border: 1px solid var(--forest-700); color: var(--on-forest); padding: 0 20px; }
+      .btn-ghost:hover { border-color: var(--on-forest-muted); }
+      nav.links { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--forest-700); position: relative; max-width: 480px; }
+      nav.links a { color: var(--on-forest-muted); font-size: 14px; text-decoration: none; }
+      nav.links a:hover { color: var(--on-forest); }
+      @media (max-width: 767px) {
+        .bar { padding: 0 20px; }
+        main { padding: 32px 20px 48px; }
+        h1 { font-size: 40px; line-height: 44px; }
+        .code { right: 20px; bottom: 12px; }
       }
     </style>
   </head>
   <body>
+    <header class="bar">
+      <a href="/" class="logo" aria-label="Bit.Med Estudio — Volver al inicio">Bit<b>.</b>Med <small>Estudio</small></a>
+    </header>
 
-    <!-- Aurora blobs -->
-    <div class="aurora" aria-hidden="true">
-      <div class="blob blob-violet"></div>
-      <div class="blob blob-cyan"></div>
-      <div class="blob blob-amber"></div>
-    </div>
-
-    <!-- Main content -->
-    <main class="page" role="main">
-
-      <!-- Logo -->
-      <a href="/" class="logo" aria-label="Bit.Med Estudio — Volver al inicio">
-        <div class="logo-mark" aria-hidden="true">
-          <span>B</span>
-        </div>
-        <span class="logo-text">
-          Bit<em>.</em>Med <small>Estudio</small>
-        </span>
-      </a>
-
-      <!-- 404 number -->
-      <div class="error-code" aria-hidden="true">
-        <span class="error-code-main">404</span>
-      </div>
-
-      <!-- Badge -->
-      <div class="badge" aria-hidden="true">
-        <span class="badge-dot"></span>
-        Página no encontrada
-      </div>
-
-      <!-- Headline -->
-      <h1 class="headline">
-        Esta página se perdió<br>en el código
-      </h1>
-
-      <!-- Subtext -->
-      <p class="subtext">
-        El link está roto o la página que buscás nunca existió.
-        No te preocupes, el inicio está a un clic de distancia.
-      </p>
-
-      <!-- Actions -->
+    <main>
+      <div class="code" aria-hidden="true">404</div>
+      <span class="eyebrow">Página no encontrada</span>
+      <h1>Esta página se <em>perdió</em> en el código</h1>
+      <p>El link está roto o la página que buscás nunca existió. Tranqui: el inicio está a un clic.</p>
       <div class="actions">
-        <a href="/" class="btn-primary">
-          Volver al inicio
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="/#faq" class="btn-secondary">
-          Ver FAQ
-        </a>
+        <a href="/" class="btn btn-primary">Volver al inicio <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/#faq" class="btn btn-ghost">Ver FAQ</a>
       </div>
-
-      <div class="divider" aria-hidden="true"></div>
-
-      <!-- Quick links -->
-      <nav class="bottom-links" aria-label="Links rápidos">
+      <nav class="links" aria-label="Links rápidos">
         <a href="/#servicios">Servicios</a>
-        <a href="/#proyectos">Portafolio</a>
+        <a href="/#proyectos">Proyectos</a>
         <a href="/#precios">Precios</a>
         <a href="/#blog">Blog</a>
       </nav>
-
     </main>
-
   </body>
 </html>

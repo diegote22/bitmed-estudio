@@ -9,16 +9,16 @@ const TEAM = [
     role: 'Desarrollo Full-stack · Automatizaciones',
     bio: 'Del diseño al deploy. React, Node, MERN, PERN, T3 Stack, Laravel TALL Stack, n8n e IA para construir productos que escalan.',
     tags: ['MERN', 'PERN', 'T3', 'TALL', 'n8n', 'OpenAI'],
-    accent: 'var(--ocre)',
-    img: '/images/remera_bitmed_diego.png',
+    accent: 'var(--lime-400)',
+    img: '/images/remera_bitmed_diego.webp',
   },
   {
     name: 'Fer Andrawos',
     role: 'Diseño & Estrategia · Branding',
     bio: 'Diseñadora gráfica especializada en sistemas de marca. Identidades que comunican con propósito, generan confianza y quedan en la mente.',
     tags: ['Branding', 'Sistema', 'Editorial', 'Identidad Visual'],
-    accent: 'var(--lima-deep)',
-    img: '/images/remera_bitmed_fer.png',
+    accent: 'var(--lime-500)',
+    img: '/images/remera_bitmed_fer.webp',
   },
 ];
 
@@ -56,16 +56,15 @@ export default function NosotrosPage({ onBack }) {
 
   return (
     <div className="min-h-screen paper relative overflow-x-hidden">
-      <div className="absolute inset-0 topo opacity-30 pointer-events-none" aria-hidden />
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="relative max-w-[1320px] mx-auto px-5 sm:px-8 pt-28 pb-20">
+      <section className="relative max-w-[1200px] mx-auto px-5 sm:px-8 pt-16 pb-20">
 
         {/* Back */}
         <motion.button
           onClick={onBack}
           className="group flex items-center gap-2 mb-12 mono text-[11px] uppercase tracking-[0.2em] transition-opacity hover:opacity-70"
-          style={{ color: 'var(--muted)' }}
+          style={{ color: 'var(--ink-muted)' }}
           initial={{ opacity: 0, x: -12 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.35 }}
@@ -81,42 +80,26 @@ export default function NosotrosPage({ onBack }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.05 }}
           >
-            <div className="flex items-center gap-3 mb-5 mono text-[11px] uppercase tracking-[0.22em]" style={{ color: 'var(--muted)' }}>
-              <span className="w-8 h-px" style={{ background: 'var(--ocre)' }} />
-              <span>[ — Nosotros ]</span>
-            </div>
+            <div className="mb-5"><span className="bm-eyebrow">Nosotros</span></div>
             <h1 className="display text-[clamp(40px,7vw,84px)] mb-6" style={{ color: 'var(--ink)', lineHeight: 1.05 }}>
               Un estudio<br />
-              <span className="serif-it" style={{ color: 'var(--ocre)' }}>boutique</span> con<br />
+              <span className="serif-it" style={{ color: 'var(--forest-700)' }}>boutique</span> con<br />
               visión completa.
             </h1>
-            <p className="text-[16px] leading-relaxed max-w-lg" style={{ color: 'var(--ink-soft)' }}>
+            <p className="text-[16px] leading-relaxed max-w-lg" style={{ color: 'var(--ink-muted)' }}>
               Somos un equipo pequeño y comprometido, basados en Mendoza, Argentina. Unimos diseño gráfico profesional, desarrollo web moderno y estrategia digital bajo un mismo techo.
             </p>
           </motion.div>
 
-          {/* Mountain decoration */}
-          <motion.div
-            className="lg:col-span-5 hidden lg:block"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.3 }}
-          >
-            <I.mountains
-              className="w-full"
-              style={{ color: 'var(--ocre)', opacity: 0.18, height: '160px' }}
-            />
-          </motion.div>
         </div>
       </section>
 
       {/* ── Team ─────────────────────────────────────────────────────────── */}
       <section
         className="py-20 px-5 sm:px-8 ridge-top ridge-bottom-dark relative overflow-hidden"
-        style={{ background: 'var(--tierra)', color: 'var(--crema)', borderColor: 'var(--tierra-line)' }}
+        style={{ background: 'var(--forest-900)', color: 'var(--on-forest)', borderColor: 'var(--forest-700)' }}
       >
-        <div className="absolute inset-0 topo-dark opacity-100 pointer-events-none" aria-hidden />
-        <div className="max-w-[1320px] mx-auto relative">
+        <div className="max-w-[1200px] mx-auto relative">
 
           <motion.div
             className="mb-12"
@@ -125,12 +108,9 @@ export default function NosotrosPage({ onBack }) {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <div className="flex items-center gap-3 mb-4 mono text-[11px] uppercase tracking-[0.22em]" style={{ color: 'rgba(241,234,216,0.5)' }}>
-              <span className="w-6 h-px" style={{ background: 'var(--lima)' }} />
-              <span>[ §01 — El equipo ]</span>
-            </div>
-            <h2 className="display text-[clamp(28px,4vw,52px)]" style={{ color: 'var(--crema)', lineHeight: 1.05 }}>
-              Pequeños, <span className="serif-it" style={{ color: 'var(--lima)' }}>obsesivos</span>, cercanos.
+            <div className="mb-4"><span className="bm-eyebrow bm-eyebrow--light">El equipo</span></div>
+            <h2 className="display text-[clamp(28px,4vw,52px)]" style={{ color: 'var(--on-forest)', lineHeight: 1.05 }}>
+              Pequeños, <span className="serif-it" style={{ color: 'var(--lime-400)' }}>obsesivos</span>, cercanos.
             </h2>
           </motion.div>
 
@@ -138,7 +118,7 @@ export default function NosotrosPage({ onBack }) {
             {TEAM.map((m, idx) => (
               <motion.article
                 key={m.name}
-                className="rounded-2xl p-6 card-ridge-dark relative overflow-hidden"
+                className="rounded-2xl p-6 card-ridge-dark bm-glow bm-glow--dark relative overflow-hidden"
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -153,18 +133,18 @@ export default function NosotrosPage({ onBack }) {
                   />
                   <div
                     className="absolute bottom-0 left-0 right-0 h-20 pointer-events-none"
-                    style={{ background: 'linear-gradient(to top, var(--tierra) 0%, transparent 100%)' }}
+                    style={{ background: 'linear-gradient(to top, var(--forest-900) 0%, transparent 100%)' }}
                   />
                 </div>
-                <h3 className="display-tight text-[22px] uppercase mb-1">{m.name}</h3>
+                <h3 className="display-tight text-[22px] mb-1">{m.name}</h3>
                 <p className="mono text-[10.5px] tracking-[0.14em] uppercase mb-3" style={{ color: m.accent }}>{m.role}</p>
-                <p className="text-[13px] leading-relaxed mb-4" style={{ color: 'rgba(241,234,216,0.75)' }}>{m.bio}</p>
+                <p className="text-[13px] leading-relaxed mb-4" style={{ color: 'rgba(243,246,239,0.75)' }}>{m.bio}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {m.tags.map(t => (
                     <span
                       key={t}
                       className="px-2 py-0.5 rounded-full text-[10.5px] mono uppercase tracking-widest"
-                      style={{ border: '1px solid var(--tierra-line)', color: 'rgba(241,234,216,0.7)' }}
+                      style={{ border: '1px solid var(--forest-700)', color: 'rgba(243,246,239,0.7)' }}
                     >
                       {t}
                     </span>
@@ -178,7 +158,7 @@ export default function NosotrosPage({ onBack }) {
 
       {/* ── Values ───────────────────────────────────────────────────────── */}
       <section className="py-20 px-5 sm:px-8 relative">
-        <div className="max-w-[1320px] mx-auto">
+        <div className="max-w-[1200px] mx-auto">
 
           <motion.div
             className="mb-12"
@@ -187,13 +167,10 @@ export default function NosotrosPage({ onBack }) {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <div className="flex items-center gap-3 mb-4 mono text-[11px] uppercase tracking-[0.22em]" style={{ color: 'var(--muted)' }}>
-              <span className="w-6 h-px" style={{ background: 'var(--ocre)' }} />
-              <span>[ §02 — Cómo trabajamos ]</span>
-            </div>
+            <div className="mb-4"><span className="bm-eyebrow">Cómo trabajamos</span></div>
             <h2 className="display text-[clamp(28px,4vw,52px)]" style={{ color: 'var(--ink)', lineHeight: 1.05 }}>
               Los principios que guían<br />
-              <span className="serif-it" style={{ color: 'var(--ocre)' }}>cada proyecto.</span>
+              <span className="serif-it" style={{ color: 'var(--forest-700)' }}>cada proyecto.</span>
             </h2>
           </motion.div>
 
@@ -207,11 +184,11 @@ export default function NosotrosPage({ onBack }) {
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: i * 0.08 }}
               >
-                <div className="value-icon w-10 h-10 rounded-xl flex items-center justify-center mb-5 shrink-0" style={{ color: 'var(--ocre)' }}>
+                <div className="value-icon w-10 h-10 rounded-xl flex items-center justify-center mb-5 shrink-0" style={{ color: 'var(--forest-700)' }}>
                   {v.icon}
                 </div>
-                <h3 className="display-tight text-[18px] uppercase mb-2" style={{ color: 'var(--ink)' }}>{v.title}</h3>
-                <p className="text-[13.5px] leading-relaxed" style={{ color: 'var(--ink-soft)' }}>{v.desc}</p>
+                <h3 className="display-tight text-[18px] mb-2" style={{ color: 'var(--ink)' }}>{v.title}</h3>
+                <p className="text-[13.5px] leading-relaxed" style={{ color: 'var(--ink-muted)' }}>{v.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -220,32 +197,23 @@ export default function NosotrosPage({ onBack }) {
 
       {/* ── CTA ──────────────────────────────────────────────────────────── */}
       <section className="px-5 sm:px-8 pb-24">
-        <div className="max-w-[1320px] mx-auto">
+        <div className="max-w-[1200px] mx-auto">
           <motion.div
             className="rounded-3xl p-10 sm:p-16 relative overflow-hidden"
-            style={{ background: 'var(--tierra)', border: '1px solid var(--tierra-line)' }}
+            style={{ background: 'var(--forest-900)', border: '1px solid var(--forest-700)' }}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
           >
-            <div className="absolute inset-0 topo-dark opacity-100 pointer-events-none" aria-hidden />
 
-            {/* Mountain decoration inside CTA */}
-            <I.mountains
-              className="absolute bottom-0 left-0 right-0 w-full pointer-events-none"
-              style={{ color: 'var(--lima)', opacity: 0.08, height: '90px' }}
-            />
 
             <div className="relative">
-              <div className="flex items-center gap-3 mb-5 mono text-[10px] uppercase tracking-[0.22em]" style={{ color: 'rgba(241,234,216,0.5)' }}>
-                <span className="w-6 h-px" style={{ background: 'var(--lima)' }} />
-                <span>¿Siguiente paso?</span>
-              </div>
-              <h2 className="display text-[clamp(28px,4vw,56px)] mb-4 max-w-xl" style={{ color: 'var(--crema)', lineHeight: 1.05 }}>
-                Hablemos de tu <span className="serif-it" style={{ color: 'var(--lima)' }}>proyecto</span>.
+              <div className="mb-5"><span className="bm-eyebrow bm-eyebrow--light">¿Siguiente paso?</span></div>
+              <h2 className="display text-[clamp(28px,4vw,56px)] mb-4 max-w-xl" style={{ color: 'var(--on-forest)', lineHeight: 1.05 }}>
+                Hablemos de tu <span className="serif-it" style={{ color: 'var(--lime-400)' }}>proyecto</span>.
               </h2>
-              <p className="text-[14px] leading-relaxed mb-8 max-w-md" style={{ color: 'rgba(241,234,216,0.72)' }}>
+              <p className="text-[14px] leading-relaxed mb-8 max-w-md" style={{ color: 'rgba(243,246,239,0.72)' }}>
                 Contanos en qué etapa está tu negocio y te decimos exactamente qué necesitás. Sin formularios, sin demoras.
               </p>
               <a
@@ -253,10 +221,10 @@ export default function NosotrosPage({ onBack }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 pl-5 pr-2 py-3 rounded-full text-[13px] font-semibold transition-opacity hover:opacity-85"
-                style={{ background: 'var(--lima)', color: 'var(--ink)' }}
+                style={{ background: 'var(--lime-400)', color: 'var(--ink)' }}
               >
                 Consultanos por WhatsApp
-                <span className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: 'var(--ink)', color: 'var(--lima)' }}>
+                <span className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: 'var(--ink)', color: 'var(--lime-400)' }}>
                   <I.whatsapp className="w-3.5 h-3.5" />
                 </span>
               </a>

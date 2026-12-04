@@ -1,24 +1,25 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { ReactLenis } from 'lenis/react';
 
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Services from './components/Services';
-import Process from './components/Process';
-import Portfolio from './components/Portfolio';
+import Numbers from './components/Numbers';
 import Staff from './components/Staff';
-import NosotrosPage from './components/NosotrosPage';
-import AutomationSection from './components/AutomationSection';
-import CTABanner from './components/CTABanner';
-import FAQ from './components/FAQ';
+import Services from './components/Services';
+import Portfolio from './components/Portfolio';
 import Pricing from './components/Pricing';
+import Process from './components/Process';
+import AutomationSection from './components/AutomationSection';
+import FAQ from './components/FAQ';
 import Blog from './components/Blog';
+import Testimonials from './components/Testimonials';
+import CTABanner from './components/CTABanner';
+import NosotrosPage from './components/NosotrosPage';
 import BlogPostPage from './components/BlogPostPage';
 import Footer from './components/Footer';
 import ContactModal from './components/ContactModal';
 import WhatsAppButton from './components/WhatsAppButton';
-import TrustStrip from './components/TrustStrip';
 import DiaDelTrabajadorModal from './components/DiaDelTrabajadorModal';
 import { trackScrollDepth } from './lib/analytics';
 
@@ -33,10 +34,12 @@ function getInitialPage() {
 }
 
 export default function App() {
-  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
-  const [blogSlug, setBlogSlug] = useState(getInitialSlug);
+  // contact: null (cerrado) | { from, preset }
+  const [contact, setContact]         = useState(null);
+  const [blogSlug, setBlogSlug]       = useState(getInitialSlug);
   const [currentPage, setCurrentPage] = useState(getInitialPage);
-  const [mode, setMode] = useState('dark');
+
+  const openContact = useCallback((from = 'cta', preset) => setContact({ from, preset }), []);
 
   useEffect(() => {
     const onPop = () => {
@@ -50,25 +53,29 @@ export default function App() {
   const openPost = (slug) => {
     window.history.pushState({}, '', `#/blog/${slug}`);
     setBlogSlug(slug);
+    window.scrollTo({ top: 0 });
   };
 
-  const closePost = () => {
+  const goHome = useCallback(() => {
     window.history.pushState({}, '', window.location.pathname);
     setBlogSlug(null);
-  };
+    setCurrentPage(null);
+  }, []);
 
   const openNosotros = () => {
     window.history.pushState({}, '', '#/nosotros');
+    setBlogSlug(null);
     setCurrentPage('nosotros');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
   };
 
-  const closeNosotros = () => {
-    window.history.pushState({}, '', window.location.pathname);
-    setCurrentPage(null);
-  };
-
-  useEffect(() => { document.body.dataset.mode = mode; }, [mode]);
+  // links externos tipo /#precios (desde páginas legales o la 404): bajar a la sección al cargar
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id || id.startsWith('/')) return;
+    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView(), 150);
+    return () => clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     const MILESTONES = [25, 50, 75, 90];
@@ -82,48 +89,63 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const isHome = !blogSlug && !currentPage;
+
   return (
-    <ReactLenis root options={{ duration: 1.2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true }}>
+    <ReactLenis
+      root
+      options={{
+        duration: 1.2,
+        easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      }}
+    >
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen antialiased overflow-x-hidden" style={{ zIndex: 0 }}>
+      <div className="relative min-h-screen antialiased overflow-x-clip">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-black focus:text-white focus:rounded-lg focus:text-sm focus:font-semibold"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:text-sm focus:font-semibold"
+          style={{ background: 'var(--lime-400)', color: 'var(--on-lime)' }}
         >
           Saltar al contenido principal
         </a>
 
         <Navbar
-          onContactClick={() => setIsContactModalOpen(true)}
-          onNosotrosClick={openNosotros}
-          mode={mode}
-          onModeChange={setMode}
+          onContactClick={() => openContact('navbar')}
+          isHome={isHome}
+          onGoHome={goHome}
         />
 
         <main id="main-content">
           {blogSlug ? (
-            <BlogPostPage slug={blogSlug} onBack={closePost} />
+            <BlogPostPage slug={blogSlug} onBack={goHome} />
           ) : currentPage === 'nosotros' ? (
-            <NosotrosPage onBack={closeNosotros} />
+            <NosotrosPage onBack={goHome} onContactClick={() => openContact('nosotros')} />
           ) : (
             <>
-              <Hero onContactClick={() => setIsContactModalOpen(true)} mode={mode} onModeChange={setMode} />
-              <TrustStrip mode={mode} />
-              <Services />
-              <Pricing onContactClick={() => setIsContactModalOpen(true)} />
-              <Process />
+              <Hero onContactClick={() => openContact('hero')} />
+              <Numbers />
               <Staff onNosotrosClick={openNosotros} />
+              <Services />
               <Portfolio />
+              <Pricing onContactClick={() => openContact('pricing')} />
+              <Process />
+              <AutomationSection onContactClick={() => openContact('automatizacion', { service: 'Automatizaciones' })} />
               <FAQ />
-              <AutomationSection onContactClick={() => setIsContactModalOpen(true)} />
               <Blog onPostClick={openPost} />
-              <CTABanner />
+              <Testimonials />
+              <CTABanner onAuditClick={() => openContact('auditoria', { service: 'Auditoría web', details: 'Mi web es: ' })} />
             </>
           )}
         </main>
 
-        <Footer />
-        <ContactModal isOpen={isContactModalOpen} onClose={() => setIsContactModalOpen(false)} />
+        <Footer isHome={isHome} onGoHome={goHome} onNosotrosClick={openNosotros} />
+        <ContactModal
+          isOpen={!!contact}
+          openedFrom={contact?.from}
+          preset={contact?.preset}
+          onClose={() => setContact(null)}
+        />
       </div>
       <WhatsAppButton />
       <DiaDelTrabajadorModal />

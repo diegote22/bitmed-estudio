@@ -24,7 +24,7 @@ export default function DiaDelTrabajadorModal() {
           {/* Backdrop */}
           <motion.div
             className="fixed inset-0 z-200"
-            style={{ background: 'rgba(38,36,26,0.72)', backdropFilter: 'blur(4px)' }}
+            style={{ background: 'rgba(11,33,26,0.72)', backdropFilter: 'blur(4px)' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -43,50 +43,46 @@ export default function DiaDelTrabajadorModal() {
             <div
               className="relative w-full max-w-[520px] rounded-3xl overflow-hidden"
               style={{
-                background: 'var(--tierra)',
-                border: '1px solid var(--tierra-line)',
-                boxShadow: '0 32px 80px -16px rgba(38,36,26,0.7)',
+                background: 'var(--forest-900)',
+                border: '1px solid var(--forest-700)',
+                boxShadow: '0 32px 80px -16px rgba(11,33,26,0.7)',
               }}
               onClick={e => e.stopPropagation()}
             >
               {/* Topo texture */}
-              <div className="absolute inset-0 topo-dark opacity-100 pointer-events-none z-0" aria-hidden />
 
               {/* Image */}
               <div className="relative z-10 w-full aspect-4/3 overflow-hidden">
                 <img
-                  src="/images/dia_del_trabajador.png"
+                  src="/images/dia_del_trabajador.webp"
                   alt="Feliz Día del Trabajador"
                   className="w-full h-full object-cover"
                 />
-                {/* gradient fade to tierra */}
+                {/* gradient fade to forest */}
                 <div
                   className="absolute bottom-0 left-0 right-0 h-24 pointer-events-none"
-                  style={{ background: 'linear-gradient(to top, var(--tierra) 0%, transparent 100%)' }}
+                  style={{ background: 'linear-gradient(to top, var(--forest-900) 0%, transparent 100%)' }}
                 />
               </div>
 
               {/* Body */}
               <div className="relative z-10 px-8 pb-8 -mt-4">
                 {/* Eyebrow */}
-                <div className="flex items-center gap-3 mb-4 mono text-[10px] uppercase tracking-[0.22em]" style={{ color: 'rgba(241,234,212,0.5)' }}>
-                  <span className="w-6 h-px" style={{ background: 'var(--lima)' }} />
-                  <span>1° de Mayo · Mendoza, Argentina</span>
-                </div>
+                <div className="mb-4"><span className="bm-eyebrow bm-eyebrow--light">1° de Mayo · Mendoza, Argentina</span></div>
 
-                <h2 className="display text-[clamp(26px,5vw,38px)] mb-3" style={{ color: 'var(--crema)', lineHeight: 1.05 }}>
+                <h2 className="display text-[clamp(26px,5vw,38px)] mb-3" style={{ color: 'var(--on-forest)', lineHeight: 1.05 }}>
                   Feliz Día del<br />
-                  <span className="serif-it" style={{ color: 'var(--lima)' }}>Trabajador</span>.
+                  <span className="serif-it" style={{ color: 'var(--lime-400)' }}>Trabajador</span>.
                 </h2>
 
-                <p className="text-[13.5px] leading-relaxed mb-7" style={{ color: 'rgba(241,234,212,0.72)' }}>
+                <p className="text-[13.5px] leading-relaxed mb-7" style={{ color: 'rgba(243,246,239,0.72)' }}>
                   Para quienes construyen con las manos, con el código y con la cabeza — gracias por el laburo de cada día.
                 </p>
 
                 <button
                   onClick={close}
-                  className="w-full py-3.5 rounded-xl display-tight text-[13px] uppercase tracking-[0.12em] transition-opacity hover:opacity-85 active:opacity-70"
-                  style={{ background: 'var(--lima)', color: 'var(--ink)' }}
+                  className="w-full py-3.5 rounded-xl display-tight text-[13px] tracking-[0.12em] transition-opacity hover:opacity-85 active:opacity-70"
+                  style={{ background: 'var(--lime-400)', color: 'var(--ink)' }}
                 >
                   ¡Gracias, BitMed!
                 </button>
@@ -97,7 +93,7 @@ export default function DiaDelTrabajadorModal() {
                 onClick={close}
                 aria-label="Cerrar"
                 className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full flex items-center justify-center mono text-[14px] transition-opacity hover:opacity-70"
-                style={{ background: 'rgba(38,36,26,0.55)', color: 'var(--crema)', border: '1px solid rgba(241,234,212,0.15)' }}
+                style={{ background: 'rgba(11,33,26,0.55)', color: 'var(--on-forest)', border: '1px solid rgba(243,246,239,0.15)' }}
               >
                 ✕
               </button>
